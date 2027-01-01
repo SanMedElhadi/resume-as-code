@@ -268,10 +268,17 @@
     #text(9.5pt, weight: "bold", field(r, "name", fallback: ""))
     #v(1pt)
     #text(9pt, field(r, "reference", fallback: ""))
+    // x_email is only ever set by a local private overlay; a release build
+    // refuses to publish one (see scripts/validate.py).
     #let email = field(r, "x_email")
     #if email != none and email != "" [
       #text(9pt, fill: muted, "  " + email)
     ]
     #v(3pt)
+  ]
+  #let note = field(data, "x_references_note")
+  #if note != none and note != "" [
+    #v(1pt)
+    #text(9pt, fill: muted, note)
   ]
 ]

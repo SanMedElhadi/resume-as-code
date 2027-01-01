@@ -44,6 +44,14 @@ cp resume.private.example.json resume.private.json   # then fill it in
 
 For CI, paste that same file into a repository secret named `RESUME_PRIVATE_JSON` (Settings → Secrets and variables → Actions). The workflow writes it back before building, so released PDFs carry the contact line. Without the secret the build still succeeds — the PDF just has no contact details.
 
+### Other people's contact details are a separate matter
+
+A repository secret keeps data out of the **source**. It does not keep it out of the **output**: a tagged build attaches its PDF to a public GitHub release, which anyone can download. The secret is therefore the right place for my own phone number — I have decided to publish that — and the wrong place for a referee's address, which is not mine to publish.
+
+So referee names appear on the academic CV, their addresses do not. `scripts/validate.py` enforces it: an `x_email` under `references[]` is a warning on a local build and a **hard failure on a release tag**. If a specific application needs full referee details, put them in `resume.private.json`, run `make academic` locally, and send that PDF directly — never tag it.
+
+Ask a referee before listing them at all.
+
 ## Data format
 
 [JSON Resume](https://jsonresume.org) — an open standard with a published schema, so the same file works with other tooling and themes.

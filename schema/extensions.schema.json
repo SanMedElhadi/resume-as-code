@@ -182,7 +182,8 @@
         "type": "object",
         "properties": {
           "x_email": {
-            "type": "string"
+            "type": "string",
+            "description": "Referee address. Set only in a local private overlay; scripts/validate.py refuses to build a release containing one, because release PDFs are public."
           }
         }
       }
@@ -228,6 +229,10 @@
           }
         }
       }
+    },
+    "x_references_note": {
+      "type": "string",
+      "description": "Line under the referees, e.g. 'Full contact details available on request.'"
     }
   }
 }

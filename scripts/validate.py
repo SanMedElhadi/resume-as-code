@@ -126,6 +126,31 @@ def main() -> int:
         print(f"{label} failed validation:\n" + "\n".join(problems))
         return 1
 
+    # A release PDF is attached to a public GitHub release, so a referee's
+    # address in it is published whether or not it was ever committed. Names
+    # are fine; addresses belong in a file that is never released.
+    leaked = [
+        r.get("name", f"references[{i}]")
+        for i, r in enumerate(resume.get("references", []) or [])
+        if r.get("x_email")
+    ]
+    if leaked and args.strict:
+        print(
+            "ERROR: third-party contact details would be published in the "
+            "release PDF for: " + ", ".join(leaked) + "\n"
+            "  Referee emails belong in resume.private.json for local builds "
+            "only, never in a repository secret.\n"
+            "  Release PDFs are public; a secret protects the source, not the "
+            "output."
+        )
+        return 1
+    if leaked:
+        print(
+            "note: referee emails present for "
+            + ", ".join(leaked)
+            + " - fine for a local build, refused on a release tag."
+        )
+
     todos = list(find_todos(resume))
     if todos:
         severity = "ERROR" if args.strict else "note"

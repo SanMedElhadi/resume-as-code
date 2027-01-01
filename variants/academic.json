@@ -190,18 +190,16 @@
   "references": [
     {
       "name": "Dr. EL-Hachemi Guerrout",
-      "reference": "LMCS Laboratory, École Nationale Supérieure d'Informatique, Algiers. Thesis supervisor.",
-      "x_email": "TODO"
+      "reference": "LMCS Laboratory, École Nationale Supérieure d'Informatique, Algiers. Thesis supervisor."
     },
     {
       "name": "Dr. Ramdane Mahiou",
-      "reference": "LMCS Laboratory, École Nationale Supérieure d'Informatique, Algiers. Thesis co-supervisor.",
-      "x_email": "TODO"
+      "reference": "LMCS Laboratory, École Nationale Supérieure d'Informatique, Algiers. Thesis co-supervisor."
     },
     {
       "name": "Dr. Dahou Moutassem",
-      "reference": "University Mohamed El Bachir El Ibrahimi, Bordj Bou Arreridj. Research co-author.",
-      "x_email": "TODO"
+      "reference": "University Mohamed El Bachir El Ibrahimi, Bordj Bou Arreridj. Research co-author."
     }
-  ]
+  ],
+  "x_references_note": "Full contact details available on request."
 }
