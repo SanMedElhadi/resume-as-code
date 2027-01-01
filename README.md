@@ -1,0 +1,97 @@
+# resume-as-code
+
+One `resume.json` is the single source of truth for my CV. A GitHub Action validates it, renders a PDF with [Typst](https://typst.app), and attaches the PDF to a release on every tag.
+
+No more hunting for which of seven `.docx` files was the current one.
+
+---
+
+## How it works
+
+```
+resume.json ─┐
+             ├─► scripts/merge.py ─► build/resume.data.json ─► templates/resume.typ ─► build/resume.pdf
+resume.private.json (gitignored, optional)
+```
+
+`scripts/validate.py` checks `resume.json` against the schemas before any of this runs.
+
+Typst's `json()` function reads the merged data at compile time, so there is no code generating the document — the template *is* the layout and the JSON *is* the content. Editing the data is editing the CV.
+
+## Contact details stay out of the repository
+
+This repo is public; a phone number and email address sitting in a JSON file are easy pickings for scrapers. So `resume.json` carries no contact fields. They live in `resume.private.json`, which is gitignored and deep-merged over the public file at build time.
+
+```bash
+cp resume.private.example.json resume.private.json   # then fill it in
+```
+
+For CI, paste that same file into a repository secret named `RESUME_PRIVATE_JSON` (Settings → Secrets and variables → Actions). The workflow writes it back before building, so released PDFs carry the contact line. Without the secret the build still succeeds — the PDF just has no contact details.
+
+## Data format
+
+[JSON Resume](https://jsonresume.org) — an open standard with a published schema, so the same file works with other tooling and themes.
+
+Six things the standard does not model are added in an `x_` namespace:
+
+| Extension | Where | Why |
+|---|---|---|
+| `x_engagements` | inside `work[]` | Named engagements within one role, each with its own highlights — JSON Resume allows only a flat `highlights` list |
+| `x_group` | inside `certificates[]` | The heading a certificate is listed under, e.g. "Salesforce" |
+| `x_credentialId`, `x_expires` | inside `certificates[]` | Verification numbers and expiry dates |
+| `x_note` | inside `education[]` | A line of detail under a degree |
+| `x_availability` | inside `basics` | Working arrangement, e.g. "Remote · UTC+1" |
+| `x_trailhead` | root | Salesforce Trailhead rank and badge counts |
+
+Certifications themselves use the standard `certificates` array rather than a custom one.
+
+> The upstream schema sets `additionalProperties: false` at the root, so root-level `x_` keys are removed from a copy before it is checked against the standard, then validated separately against `schema/extensions.schema.json`. Inside array items the standard permits extra properties, so per-item `x_` fields need no special handling.
+
+## Usage
+
+```bash
+pip install -r requirements.txt
+
+make validate   # check resume.json against both schemas
+make pdf        # merge + render build/resume.pdf
+make watch      # rebuild on every save while editing
+make strict     # validate and fail if any TODO placeholder remains
+```
+
+Typst is a single binary with no TeX installation behind it — [install it](https://github.com/typst/typst/releases) or let the Action do it.
+
+## Drafts vs releases
+
+`TODO` placeholders are reported but allowed on branches and pull requests, so unfinished edits can be committed safely. A **tagged** build runs `--strict` and fails if any placeholder survives — a release can never ship a CV with the word TODO in it.
+
+```bash
+git tag v2027.01 && git push --tags
+```
+
+That builds the PDF and publishes it as a release asset.
+
+## Layout
+
+```
+resume.json                      the CV — the only file with content in it
+resume.private.json              contact details (gitignored; not in the repo)
+resume.private.example.json      template for the above
+schema/
+  jsonresume.schema.json         upstream standard, vendored so builds never
+                                 depend on the network
+  extensions.schema.json         the x_ namespace
+templates/resume.typ             layout, typography, and the one accent colour
+scripts/merge.py                 public + private -> build/resume.data.json
+scripts/validate.py              both schema checks + placeholder reporting
+.github/workflows/resume.yml     validate → build → attach to release
+```
+
+## Styling
+
+Everything visual lives in `templates/resume.typ`. The accent colour is one line near the top:
+
+```typst
+#let accent = rgb("#00A1E0")
+```
+
+Section order follows the `#if` blocks at the bottom of the file; any section whose data is absent is skipped, so an empty `certificates` array simply produces no Certifications heading.

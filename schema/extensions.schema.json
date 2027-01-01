@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/SanMedElhadi/resume-as-code/schema/extensions.schema.json",
+  "title": "resume.json extensions",
+  "description": "Validates the x_ namespace only. The upstream JSON Resume schema sets additionalProperties:false at the root, so root-level x_ keys are stripped before the document is checked against it — see scripts/validate.py. Inside array items the upstream schema allows additional properties, so per-item x_ fields (certificates[].x_credentialId) need no stripping and are checked here.",
+  "type": "object",
+  "properties": {
+    "certificates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x_credentialId": {
+            "type": "string",
+            "description": "Verification or credential number printed on the certificate."
+          },
+          "x_expires": {
+            "type": "string",
+            "description": "ISO 8601 year or year-month, or a TODO placeholder while drafting.",
+            "pattern": "^(\\d{4}(-\\d{2})?|TODO(-MM)?)$"
+          },
+          "x_group": {
+            "type": "string",
+            "description": "Heading this certificate is listed under, e.g. 'Salesforce'."
+          }
+        }
+      }
+    },
+    "x_trailhead": {
+      "type": "object",
+      "description": "Salesforce Trailhead standing. No equivalent exists in JSON Resume.",
+      "additionalProperties": false,
+      "properties": {
+        "rank": {
+          "type": "string",
+          "description": "e.g. Ranger, Expeditioner"
+        },
+        "badges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "superbadges": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "profileUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "basics": {
+      "type": "object",
+      "properties": {
+        "x_availability": {
+          "type": "string",
+          "description": "e.g. 'Remote · UTC+1'. JSON Resume has no field for working arrangement."
+        }
+      }
+    },
+    "work": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x_engagements": {
+            "type": "array",
+            "description": "Named engagements inside one role. JSON Resume has a flat highlights list only.",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "highlights"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "type": "string"
+                },
+                "highlights": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x_note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

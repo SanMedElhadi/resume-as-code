@@ -1,0 +1,196 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Mohammed Elhadi SANNEF",
+    "label": "Salesforce Consultant & Developer · CRM Systems, Automation & Integrations",
+    "url": "https://github.com/SanMedElhadi",
+    "summary": "Salesforce Consultant and Developer with 5 years of hands-on CRM configuration, administration and development across Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce and CPQ/Billing. I turn business requests into working systems end to end: scoping with stakeholders, building automations and integrations, rolling out, documenting and supporting teams after go-live. Delivered 25+ projects for 10+ international clients, often as the main developer, covering processes from quoting and billing to payments, service requests and customer portals. Certified Salesforce Administrator, Platform Developer I, Agentforce Specialist and Data 360 Consultant, with recent hands-on work building AI apps and agents on Salesforce and AWS.",
+    "location": {
+      "region": "Algeria",
+      "countryCode": "DZ"
+    },
+    "x_availability": "Remote · UTC+1",
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "medelhadisannef369",
+        "url": "https://www.linkedin.com/in/medelhadisannef369"
+      },
+      {
+        "network": "GitHub",
+        "username": "SanMedElhadi",
+        "url": "https://github.com/SanMedElhadi"
+      },
+      {
+        "network": "Trailhead",
+        "username": "SanMedElhadi",
+        "url": "https://www.salesforce.com/trailblazer/SanMedElhadi"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Levio (Salesforce Unit – Soljit)",
+      "position": "Salesforce Consultant",
+      "location": "Remote (Quebec, Canada)",
+      "startDate": "2021-12",
+      "summary": "Delivered Salesforce solutions on 25+ projects for 10+ international clients, customizing Sales Cloud, Service Cloud, CPQ/Billing, Field Service, B2B Commerce, Experience Cloud and Pardot.",
+      "x_engagements": [
+        {
+          "name": "UI/UX enhancement & maintenance request portal",
+          "role": "Main developer",
+          "highlights": [
+            "Improved internal users' daily workflows with custom Lightning Web Components and a tailored redesign of their Salesforce experience.",
+            "Led phase two: a maintenance request portal on Experience Cloud, integrated with external systems through APIs and designed around Salesforce limits.",
+            "Provided post-deployment support and continuous improvement after go-live.",
+            "Phase one's success led the client to extend the engagement into a second phase."
+          ]
+        },
+        {
+          "name": "B2B Commerce Cloud for a major governmental publishing house",
+          "role": "Lead developer",
+          "highlights": [
+            "Led the Commerce Cloud setup and became the primary internal reference for the platform.",
+            "Built flows, automations, batch processes and custom logic for tariff management, payments and delivery cost calculation.",
+            "Built LWC components, Experience Cloud pages and a responsive UI for the B2B portal.",
+            "One of the company's most strategic projects, opening significant new opportunities in the government sector."
+          ]
+        },
+        {
+          "name": "Data, internal tools & system improvement",
+          "highlights": [
+            "Delivered 2 complete data migration projects with Python-based cleaning, transformation and preparation, ensuring accurate imports into Salesforce.",
+            "Built internal automation tools with Google Apps Script (integrations and API calls), reducing manual effort and improving operational efficiency.",
+            "Built Conga Composer templates for automated document generation.",
+            "Refactored legacy solutions across many Salesforce orgs to current standards and tools."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "CRM & Automation",
+      "keywords": [
+        "Salesforce administration & configuration",
+        "Flows & process automation",
+        "Sales Cloud",
+        "Service Cloud",
+        "CPQ/Billing",
+        "Field Service",
+        "Experience Cloud",
+        "B2B Commerce",
+        "Pardot",
+        "Conga Composer",
+        "Data Loader"
+      ]
+    },
+    {
+      "name": "AI & Data",
+      "keywords": [
+        "Agentforce",
+        "Data 360 (Data Cloud)",
+        "OmniStudio",
+        "Python data cleaning & migration",
+        "SQL/SOQL",
+        "R",
+        "data analysis & visualization"
+      ]
+    },
+    {
+      "name": "Integrations & Dev",
+      "keywords": [
+        "APIs & integrations",
+        "Apex",
+        "LWC",
+        "Aura",
+        "Visualforce",
+        "Google Apps Script",
+        "JavaScript/TypeScript",
+        "Node.js",
+        "Python",
+        "Java",
+        "C#",
+        "React"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "keywords": [
+        "AWS",
+        "Google Cloud",
+        "Azure",
+        "Serverless",
+        "SFDX",
+        "Gearset",
+        "Git",
+        "CI/CD",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Tools",
+      "keywords": [
+        "Jira",
+        "Bitbucket",
+        "VS Code",
+        "JetBrains",
+        "Jupyter",
+        "RStudio",
+        "MS Office"
+      ]
+    }
+  ],
+  "certificates": [
+    { "name": "Data 360 Consultant", "issuer": "Salesforce", "date": "2026-08", "x_group": "Salesforce" },
+    { "name": "OmniStudio Developer", "issuer": "Salesforce", "date": "2026-08", "x_group": "Salesforce" },
+    { "name": "OmniStudio Consultant", "issuer": "Salesforce", "date": "2026-07", "x_group": "Salesforce" },
+    { "name": "Platform Developer I", "issuer": "Salesforce", "date": "2026-01", "x_group": "Salesforce" },
+    { "name": "Agentforce Specialist", "issuer": "Salesforce", "date": "2025-12", "x_group": "Salesforce" },
+    { "name": "JavaScript Developer I", "issuer": "Salesforce", "date": "2023-01", "x_group": "Salesforce" },
+    { "name": "Administrator", "issuer": "Salesforce", "date": "2022-09", "x_group": "Salesforce" },
+    { "name": "Future AWS Agent Engineer", "issuer": "Udacity", "date": "2026-09", "x_group": "Cloud, AI & other" },
+    { "name": "AWS AI Practitioner Challenge", "issuer": "Udacity", "date": "2026-05", "x_group": "Cloud, AI & other" },
+    { "name": "AWS Scholars badges: AI Productivity App; Data Analysis with AI (PartyRock)", "issuer": "AWS", "x_group": "Cloud, AI & other" },
+    { "name": "Salesforce DevOps Fundamentals", "issuer": "DevOps Launchpad", "date": "2023-02", "x_group": "Cloud, AI & other" },
+    { "name": "Data Analyst", "issuer": "365 Data Science", "date": "2022-11", "x_group": "Cloud, AI & other" },
+    { "name": "ACCELQ Automation Engineer", "issuer": "ACCELQ", "date": "2022-05", "x_group": "Cloud, AI & other" },
+    { "name": "CCNA 1: Routing and Switching", "issuer": "Cisco", "date": "2020-02", "x_group": "Cloud, AI & other" }
+  ],
+  "education": [
+    {
+      "institution": "Higher National School of Computer Science (ESI), Algiers, Algeria",
+      "studyType": "Master's",
+      "area": "Computer Science",
+      "startDate": "2015",
+      "endDate": "2021",
+      "x_note": "Major in Computer Science and Computer Engineering."
+    },
+    {
+      "institution": "ALX-T & Udacity, Algiers, Algeria",
+      "studyType": "Cloud Developer Nanodegree",
+      "area": "",
+      "startDate": "2022-07",
+      "endDate": "2022-09",
+      "x_note": "AWS, cloud stack, microservices, CI/CD, serverless."
+    }
+  ],
+  "projects": [
+    {
+      "name": "RedDot",
+      "description": "Built a minimal Linux distribution with tools for students, based on Linux From Scratch.",
+      "startDate": "2019-02",
+      "endDate": "2019-07"
+    },
+    {
+      "name": "Research",
+      "description": "Mathematical optimization, mathematical modeling, R-based analysis, image segmentation.",
+      "url": "https://www.researchgate.net/profile/Mohammed-Sannef"
+    }
+  ],
+  "languages": [
+    { "language": "English" },
+    { "language": "French" },
+    { "language": "Arabic" }
+  ]
+}

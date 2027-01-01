@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy this to resume.private.json (gitignored) and fill in. It is deep-merged over resume.json at build time, so the PDF carries your contact details while the public repo does not. For CI, paste the filled file into a repository secret named RESUME_PRIVATE_JSON.",
+  "basics": {
+    "email": "you@example.com",
+    "phone": "+000 000 00 00 00"
+  }
+}

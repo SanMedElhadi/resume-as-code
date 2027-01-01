@@ -1,0 +1,128 @@
+#!/usr/bin/env python3
+"""Validate resume.json.
+
+Two checks:
+  1. the document against the upstream JSON Resume schema (vendored in
+     schema/jsonresume.schema.json so the build never depends on the network);
+  2. the x_ namespace against schema/extensions.schema.json.
+
+The upstream schema sets additionalProperties:false at the root, so root-level
+x_ keys are removed from a copy before check 1 and checked by check 2 instead.
+Inside array items the upstream schema allows extra properties, so per-item
+x_ fields are left where they are.
+
+Draft placeholders ("TODO", "TODO-MM") would fail the upstream date patterns,
+so they are stripped from the copy too and reported separately. Nothing in
+JSON Resume is a required field, so removing them produces no false errors.
+With --strict, any remaining placeholder fails the run. CI uses --strict for
+tags only, so drafts can sit on main without breaking the build.
+
+    python scripts/validate.py [--strict]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+try:
+    from jsonschema import Draft7Validator, Draft202012Validator
+except ImportError:
+    sys.exit("jsonschema is not installed. Run: pip install -r requirements.txt")
+
+ROOT = Path(__file__).resolve().parent.parent
+RESUME = ROOT / "resume.json"
+BASE_SCHEMA = ROOT / "schema" / "jsonresume.schema.json"
+EXT_SCHEMA = ROOT / "schema" / "extensions.schema.json"
+
+TODO = re.compile(r"\bTODO\b")
+
+
+def load(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        sys.exit(f"missing file: {path.relative_to(ROOT)}")
+    except json.JSONDecodeError as exc:
+        sys.exit(f"{path.relative_to(ROOT)} is not valid JSON: {exc}")
+
+
+def where(error) -> str:
+    return "/".join(str(p) for p in error.absolute_path) or "(root)"
+
+
+def find_todos(node, trail=""):
+    """Yield (path, value) for every string still holding a TODO marker."""
+    if isinstance(node, dict):
+        for key, value in node.items():
+            yield from find_todos(value, f"{trail}/{key}")
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            yield from find_todos(value, f"{trail}/{index}")
+    elif isinstance(node, str) and TODO.search(node):
+        yield trail or "(root)", node
+
+
+def without_placeholders(node):
+    """A copy with every TODO-valued string dropped."""
+    if isinstance(node, dict):
+        return {
+            k: without_placeholders(v)
+            for k, v in node.items()
+            if not (isinstance(v, str) and TODO.search(v))
+        }
+    if isinstance(node, list):
+        return [without_placeholders(v) for v in node]
+    return node
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="fail when TODO placeholders remain (used for releases)",
+    )
+    args = parser.parse_args()
+
+    resume = load(RESUME)
+    problems = []
+
+    # 1. upstream JSON Resume schema (draft-07), against a copy with the
+    #    root-level x_ keys and draft placeholders removed.
+    base_doc = without_placeholders(
+        {k: v for k, v in resume.items() if not k.startswith("x_")}
+    )
+    base = load(BASE_SCHEMA)
+    for error in sorted(Draft7Validator(base).iter_errors(base_doc), key=where):
+        problems.append(f"  schema   {where(error)}: {error.message}")
+
+    # 2. the x_ extensions
+    ext = load(EXT_SCHEMA)
+    for error in sorted(Draft202012Validator(ext).iter_errors(resume), key=where):
+        problems.append(f"  x_ ext   {where(error)}: {error.message}")
+
+    if problems:
+        print("resume.json failed validation:\n" + "\n".join(problems))
+        return 1
+
+    todos = list(find_todos(resume))
+    if todos:
+        label = "ERROR" if args.strict else "note"
+        print(f"{label}: {len(todos)} placeholder(s) still unresolved:")
+        for path, value in todos[:20]:
+            print(f"  {path} = {value!r}")
+        if len(todos) > 20:
+            print(f"  ... and {len(todos) - 20} more")
+        if args.strict:
+            return 1
+
+    print("resume.json is valid.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

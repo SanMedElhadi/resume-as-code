@@ -1,0 +1,6 @@
+build/
+resume.private.json
+*.pdf
+!templates/**/*.pdf
+typst-*/
+typst.tar.xz

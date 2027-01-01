@@ -1,0 +1,89 @@
+name: Build résumé
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed only by the release job
+
+env:
+  TYPST_VERSION: "0.15.1"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install validator dependencies
+        run: pip install -r requirements.txt
+
+      # Placeholders are tolerated on branches and pull requests, but a tagged
+      # release must not ship a CV containing the word TODO.
+      - name: Validate resume.json
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            python scripts/validate.py --strict
+          else
+            python scripts/validate.py
+          fi
+
+      - name: Install Typst ${{ env.TYPST_VERSION }}
+        run: |
+          curl -fsSL -o typst.tar.xz \
+            "https://github.com/typst/typst/releases/download/v${TYPST_VERSION}/typst-x86_64-unknown-linux-musl.tar.xz"
+          tar -xf typst.tar.xz
+          sudo install -m 0755 \
+            "typst-x86_64-unknown-linux-musl/typst" /usr/local/bin/typst
+          typst --version
+
+      # Contact details are not in the repository. Store the filled
+      # resume.private.json as a repository secret named RESUME_PRIVATE_JSON
+      # so released PDFs carry them; without it the PDF simply has no
+      # contact line.
+      - name: Restore private overlay
+        env:
+          RESUME_PRIVATE_JSON: ${{ secrets.RESUME_PRIVATE_JSON }}
+        run: |
+          if [ -n "$RESUME_PRIVATE_JSON" ]; then
+            printf '%s' "$RESUME_PRIVATE_JSON" > resume.private.json
+            echo "private overlay restored from secret"
+          else
+            echo "no RESUME_PRIVATE_JSON secret set - PDF will have no contact line"
+          fi
+
+      - name: Build PDF
+        run: |
+          python scripts/merge.py
+          typst compile --root . templates/resume.typ build/resume.pdf
+          ls -lh build/resume.pdf
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdf
+          path: build/resume.pdf
+          if-no-files-found: error
+
+      # Tag a commit (git tag v2027.01 && git push --tags) to publish a release
+      # with the PDF attached. Nothing else creates releases.
+      - name: Attach PDF to release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp build/resume.pdf "Mohammed-Elhadi-SANNEF-CV-${GITHUB_REF_NAME}.pdf"
+          gh release create "${GITHUB_REF_NAME}" \
+            --title "CV ${GITHUB_REF_NAME}" \
+            --notes "Generated from resume.json by ${GITHUB_SHA::7}." \
+            "Mohammed-Elhadi-SANNEF-CV-${GITHUB_REF_NAME}.pdf"
