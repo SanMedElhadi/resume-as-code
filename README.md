@@ -1,6 +1,6 @@
 # resume-as-code
 
-One `resume.json` is the single source of truth for **two** CVs — a professional one and an academic one. A GitHub Action validates the data, renders each with [Typst](https://typst.app), and attaches a PDF to a release on every tag.
+One `resume.json` is the single source of truth for **four** CVs — professional in English, French and German, plus an academic one. A GitHub Action validates the data, renders each with [Typst](https://typst.app), and attaches a PDF to a release on every tag.
 
 No more hunting for which of seven `.docx` files was the current one, and no more updating a certification in one document and forgetting the other.
 
@@ -18,7 +18,7 @@ resume.private.json (gitignored, optional) ──┘
 
 Three layers, each deep-merged over the one before: the shared core, an optional variant, then private contact details. `scripts/validate.py` checks the result against the schemas before anything renders.
 
-## Two CVs, one dataset
+## Four documents, one dataset
 
 Name, education, employment, certifications and languages are identical in both documents, so they live once in `resume.json`. `variants/academic.json` adds what only the academic CV needs — publications, research posts, referees — and overrides what it says differently.
 
@@ -27,10 +27,25 @@ Name, education, employment, certifications and languages are identical in both 
 The academic template also reads flags rather than duplicating data: certificates marked `x_academic: true` are listed individually and the remainder are counted ("Plus 6 further professional certifications"), so that figure can never drift from the real list.
 
 ```bash
-make cv          # professional -> build/resume.pdf
-make academic    # academic     -> build/academic-cv.pdf
-make all         # both
+make cv          # English   -> build/resume.pdf
+make fr          # French    -> build/resume-fr.pdf
+make de          # German    -> build/resume-de.pdf
+make academic    # academic  -> build/academic-cv.pdf
+make all         # all four
 ```
+
+### Translations
+
+`variants/fr.json` and `variants/de.json` translate the professional CV. They carry no new facts — dates, certifications and employers come from `resume.json`, so a new certification is added once and appears in all four documents.
+
+Two things make a translated CV a data change rather than a template fork:
+
+- **`x_lang`** sets the document language, so Typst hyphenates and quotes correctly.
+- **`x_labels`** holds every word the *template itself* contributes — section headings, month abbreviations, "Present". Anything a variant omits falls back to the English defaults in `templates/lib.typ`.
+
+Adding a language means one file in `variants/` and one line in the Makefile. No template is copied.
+
+**On photos and dates of birth:** a German `Lebenslauf` traditionally carries a photo, date of birth and marital status, and some smaller employers still expect them. None are included here. They are unnecessary for remote and international applications, several countries' employers actively avoid receiving them, and leaving them out keeps one document usable everywhere. Add them per-variant if a specific employer asks.
 
 Typst's `json()` function reads the merged data at compile time, so there is no code generating the document — the template *is* the layout and the JSON *is* the content. Editing the data is editing the CV.
 
@@ -65,6 +80,7 @@ What the standard does not model is added in an `x_` namespace:
 | `x_credentialId`, `x_expires` | inside `certificates[]` | Verification numbers and expiry dates |
 | `x_note` | inside `education[]` | A line of detail under a degree |
 | `x_availability` | inside `basics` | Working arrangement, e.g. "Remote · UTC+1" |
+| `x_lang`, `x_labels` | root | Document language and every word the template itself contributes |
 | `x_trailhead` | root | Salesforce Trailhead rank and badge counts |
 | `x_research` | root | Research posts — `work` is used for employment, and academic CVs list research separately |
 | `x_authors`, `x_citation`, `x_doi`, `x_translation` | inside `publications[]` | Proper citation rendering; `publications` itself is standard |
@@ -99,7 +115,9 @@ Typst is a single binary with no TeX installation behind it — [install it](htt
 Each document has its own tag prefix, and a tag strict-validates only the document it publishes. An unfilled placeholder in the academic variant therefore never blocks the professional release:
 
 ```bash
-git tag v2027.01 && git push --tags            # professional CV
+git tag v2027.01 && git push --tags            # English CV
+git tag fr-v2027.01 && git push --tags         # French CV
+git tag de-v2027.01 && git push --tags         # German Lebenslauf
 git tag academic-v2027.01 && git push --tags   # academic CV
 ```
 
@@ -108,13 +126,15 @@ git tag academic-v2027.01 && git push --tags   # academic CV
 ```
 resume.json                      shared core — identity, education, work, certs
 variants/academic.json           publications, research posts, referees
+variants/fr.json                 French translation + labels
+variants/de.json                 German translation + labels
 resume.private.json              contact details (gitignored; not in the repo)
 resume.private.example.json      template for the above
 schema/
   jsonresume.schema.json         upstream standard, vendored so builds never
                                  depend on the network
   extensions.schema.json         the x_ namespace
-templates/lib.typ                theme, helpers and page setup — shared
+templates/lib.typ                theme, helpers, page setup, default labels
 templates/resume.typ             professional layout
 templates/academic.typ           academic layout
 scripts/merge.py                 core + variant + private -> build/*.data.json

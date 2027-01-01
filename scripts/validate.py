@@ -34,8 +34,24 @@ from pathlib import Path
 
 try:
     from jsonschema import Draft7Validator, Draft202012Validator
-except ImportError:
-    sys.exit("jsonschema is not installed. Run: pip install -r requirements.txt")
+except ImportError as exc:
+    # Draft202012Validator arrived in jsonschema 4.0, so an old version that is
+    # installed fails here too. Say which it is rather than "not installed".
+    try:
+        import jsonschema
+
+        sys.exit(
+            f"jsonschema {jsonschema.__version__} is too old ({exc}).\n"
+            "  requirements.txt asks for >=4.21. Install it, ideally in a "
+            "virtualenv so other projects keep the version they expect:\n"
+            "    python -m venv .venv && . .venv/bin/activate   "
+            "(Windows: .venv\\Scripts\\activate)\n"
+            "    pip install -r requirements.txt"
+        )
+    except ImportError:
+        sys.exit(
+            "jsonschema is not installed. Run: pip install -r requirements.txt"
+        )
 
 ROOT = Path(__file__).resolve().parent.parent
 RESUME = ROOT / "resume.json"

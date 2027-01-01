@@ -6,8 +6,13 @@
 #let muted = rgb("#5a6470")
 #let rule-color = rgb("#d9dde3")
 
+#let field(obj, key, fallback: none) = {
+  if key in obj { obj.at(key) } else { fallback }
+}
+
 // Document-wide settings. Used as `#show: conf.with(data, kind: "CV")`.
 #let conf(data, kind: "CV", body) = {
+  let lang = field(data, "x_lang", fallback: "en")
   set document(title: data.basics.name + " — " + kind, author: data.basics.name)
   set page(
     paper: "a4",
@@ -22,11 +27,45 @@
       )
     },
   )
-  set text(font: ("Libertinus Serif", "DejaVu Serif"), size: 10pt, lang: "en")
+  set text(font: ("Libertinus Serif", "DejaVu Serif"), size: 10pt, lang: lang)
   set par(justify: false, leading: 0.58em)
   show link: set text(fill: accent)
   body
 }
+
+// ── Localisation ─────────────────────────────────────────────────────────────
+// Every word the template itself contributes lives here, so a translated CV
+// is a data change, not a template fork. A variant overrides what it needs
+// via x_labels; anything it omits falls back to the English below.
+#let default-labels = (
+  kind-cv: "CV",
+  kind-academic: "Academic CV",
+  present: "Present",
+  months: ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+  profile: "Profile",
+  experience: "Experience",
+  projects: "Selected Projects",
+  skills: "Skills",
+  certifications: "Certifications",
+  education: "Education",
+  languages: "Languages",
+  research-interests: "Research Interests",
+  research-experience: "Research Experience",
+  publications: "Publications",
+  professional-experience: "Professional Experience",
+  technical-skills: "Technical Skills",
+  selected-certifications: "Selected Certifications and Training",
+  references: "References",
+  thesis: "Thesis.",
+  supervisors: "Supervisors:",
+  final-grade: "Final grade:",
+  with: "With",
+  further-certifications: ("Plus ", " further professional certifications."),
+  metrics: ("publications", "citations", "reads"),
+)
+
+#let labels(data) = default-labels + field(data, "x_labels", fallback: (:))
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 // `sticky: true` keeps a heading with the content that follows it, so a
@@ -34,19 +73,18 @@
 #let section(title) = {
   v(5pt)
   block(sticky: true)[
-    #text(11pt, weight: "bold", tracking: 0.6pt, upper(title))
+    #text(11pt, weight: "bold", tracking: 0.3pt, upper(title))
     #v(-5pt)
     #line(length: 100%, stroke: 0.6pt + rule-color)
   ]
   v(1pt)
 }
 
-// "2026-09" -> "Sep 2026"; passes TODO placeholders through untouched.
-#let fmt-date(d) = {
+// "2026-09" -> "Sep 2026" (or "sept. 2026", "Sept. 2026" ...); passes TODO
+// placeholders through untouched.
+#let fmt-date(d, months: default-labels.months) = {
   if d == none { return "" }
   if d.starts-with("TODO") { return d }
-  let months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
   let parts = d.split("-")
   if parts.len() >= 2 {
     let m = int(parts.at(1))
@@ -57,12 +95,14 @@
 
 // No startDate means the entry is undated: show nothing rather than an
 // open-ended range. A startDate with no endDate means ongoing.
-#let date-range(start, end) = {
+#let date-range(start, end, lab: default-labels) = {
   if start == none or start == "" {
     if end == none { return "" }
-    return fmt-date(end)
+    return fmt-date(end, months: lab.months)
   }
-  fmt-date(start) + " – " + (if end == none { "Present" } else { fmt-date(end) })
+  fmt-date(start, months: lab.months) + " – " + (
+    if end == none { lab.present } else { fmt-date(end, months: lab.months) }
+  )
 }
 
 // Right-aligned date beside a heading.
@@ -81,10 +121,6 @@
   set list(marker: text(fill: accent, "•"), indent: 2pt, body-indent: 5pt)
   v(1pt)
   list(..items.map(i => text(9.5pt, i)))
-}
-
-#let field(obj, key, fallback: none) = {
-  if key in obj { obj.at(key) } else { fallback }
 }
 
 

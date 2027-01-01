@@ -233,6 +233,44 @@
     "x_references_note": {
       "type": "string",
       "description": "Line under the referees, e.g. 'Full contact details available on request.'"
+    },
+    "x_lang": {
+      "type": "string",
+      "description": "Document language for Typst: drives hyphenation and quotation marks. Defaults to 'en'.",
+      "pattern": "^[a-z]{2}$"
+    },
+    "x_labels": {
+      "type": "object",
+      "description": "Every word the template itself contributes. A variant overrides what it needs; anything omitted falls back to the English defaults in templates/lib.typ.",
+      "properties": {
+        "months": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 12,
+          "maxItems": 12
+        },
+        "present": {
+          "type": "string"
+        },
+        "further-certifications": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
     }
   }
 }

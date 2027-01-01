@@ -1,0 +1,196 @@
+{
+  "_comment": "CV professionnel en français. Fusionné par scripts/merge.py --variant fr. Les tableaux remplacent entièrement ceux de resume.json. Les noms propres (certifications Salesforce, technologies) restent en anglais, comme dans l'usage professionnel.",
+  "x_lang": "fr",
+  "x_labels": {
+    "kind-cv": "CV",
+    "present": "aujourd'hui",
+    "months": [
+      "janv.",
+      "févr.",
+      "mars",
+      "avr.",
+      "mai",
+      "juin",
+      "juil.",
+      "août",
+      "sept.",
+      "oct.",
+      "nov.",
+      "déc."
+    ],
+    "profile": "Profil",
+    "experience": "Expérience professionnelle",
+    "projects": "Projets sélectionnés",
+    "skills": "Compétences",
+    "certifications": "Certifications",
+    "education": "Formation",
+    "languages": "Langues"
+  },
+  "basics": {
+    "label": "Consultant & Développeur Salesforce · Systèmes CRM, automatisation et intégrations",
+    "x_availability": "À distance · UTC+1",
+    "summary": "Consultant et développeur Salesforce fort de 5 ans d'expérience en configuration, administration et développement CRM sur Sales Cloud, Service Cloud, Experience Cloud, B2B Commerce et CPQ/Billing. Je transforme les besoins métier en systèmes opérationnels de bout en bout : cadrage avec les parties prenantes, construction des automatisations et des intégrations, mise en production, documentation et accompagnement des équipes après le démarrage. Plus de 25 projets livrés pour plus de 10 clients internationaux, souvent en tant que développeur principal, couvrant des processus allant du devis et de la facturation aux paiements, aux demandes de service et aux portails clients. Certifié Salesforce Administrator, Platform Developer I, Agentforce Specialist et Data 360 Consultant, avec une expérience récente dans la création d'applications et d'agents IA sur Salesforce et AWS.",
+    "location": {
+      "region": "Algérie",
+      "countryCode": "DZ"
+    }
+  },
+  "work": [
+    {
+      "name": "Levio (unité Salesforce – Soljit)",
+      "position": "Consultant Salesforce",
+      "location": "À distance (Québec, Canada)",
+      "startDate": "2021-12",
+      "summary": "Livraison de solutions Salesforce sur plus de 25 projets pour plus de 10 clients internationaux : Sales Cloud, Service Cloud, CPQ/Billing, Field Service, B2B Commerce, Experience Cloud et Pardot.",
+      "x_engagements": [
+        {
+          "name": "Refonte UI/UX et portail de demandes de maintenance",
+          "role": "Développeur principal",
+          "highlights": [
+            "Amélioration du quotidien des utilisateurs internes grâce à des composants Lightning Web Components sur mesure et à une refonte ciblée de leur expérience Salesforce.",
+            "Pilotage de la phase deux : un portail de demandes de maintenance sur Experience Cloud, intégré à des systèmes externes via des API et conçu en tenant compte des limites de la plateforme.",
+            "Support post-déploiement et amélioration continue après la mise en production.",
+            "Le succès de la première phase a conduit le client à prolonger la mission dans une seconde phase."
+          ]
+        },
+        {
+          "name": "B2B Commerce Cloud pour une grande maison d'édition publique",
+          "role": "Développeur principal",
+          "highlights": [
+            "Pilotage de la mise en place de Commerce Cloud et rôle de référent interne sur la plateforme.",
+            "Développement des flux, automatisations, traitements par lots et règles métier pour la gestion des tarifs, les paiements et le calcul des frais de livraison.",
+            "Développement de composants LWC, de pages Experience Cloud et d'une interface responsive pour le portail B2B.",
+            "L'un des projets les plus stratégiques de l'entreprise, ouvrant des perspectives importantes dans le secteur public."
+          ]
+        },
+        {
+          "name": "Données, outils internes et amélioration des systèmes",
+          "highlights": [
+            "Réalisation de 2 projets complets de migration de données, avec nettoyage, transformation et préparation en Python afin de garantir des imports fiables dans Salesforce.",
+            "Développement d'outils d'automatisation internes en Google Apps Script (intégrations et appels d'API), réduisant le travail manuel et améliorant l'efficacité opérationnelle.",
+            "Création de modèles Conga Composer pour la génération automatisée de documents.",
+            "Refonte de solutions héritées sur de nombreuses orgs Salesforce, aux standards et outils actuels."
+          ]
+        }
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "name": "CRM & automatisation",
+      "keywords": [
+        "Administration et configuration Salesforce",
+        "Flows et automatisation des processus",
+        "Sales Cloud",
+        "Service Cloud",
+        "CPQ/Billing",
+        "Field Service",
+        "Experience Cloud",
+        "B2B Commerce",
+        "Pardot",
+        "Conga Composer",
+        "Data Loader"
+      ]
+    },
+    {
+      "name": "IA & données",
+      "keywords": [
+        "Agentforce",
+        "Data 360 (Data Cloud)",
+        "OmniStudio",
+        "Nettoyage et migration de données en Python",
+        "SQL/SOQL",
+        "R",
+        "analyse et visualisation de données"
+      ]
+    },
+    {
+      "name": "Intégrations & développement",
+      "keywords": [
+        "API et intégrations",
+        "Apex",
+        "LWC",
+        "Aura",
+        "Visualforce",
+        "Google Apps Script",
+        "JavaScript/TypeScript",
+        "Node.js",
+        "Python",
+        "Java",
+        "C#",
+        "React"
+      ]
+    },
+    {
+      "name": "Cloud & DevOps",
+      "keywords": [
+        "AWS",
+        "Google Cloud",
+        "Azure",
+        "Serverless",
+        "SFDX",
+        "Gearset",
+        "Git",
+        "CI/CD",
+        "Linux"
+      ]
+    },
+    {
+      "name": "Outils",
+      "keywords": [
+        "Jira",
+        "Bitbucket",
+        "VS Code",
+        "JetBrains",
+        "Jupyter",
+        "RStudio",
+        "MS Office"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "École Nationale Supérieure d'Informatique (ESI), Alger, Algérie",
+      "studyType": "Diplôme d'Ingénieur d'État",
+      "area": "Informatique",
+      "startDate": "2015",
+      "endDate": "2021",
+      "x_note": "Spécialité : informatique et ingénierie des systèmes."
+    },
+    {
+      "institution": "ALX-T & Udacity, Alger, Algérie",
+      "studyType": "Nanodegree Cloud Developer",
+      "area": "",
+      "startDate": "2022-07",
+      "endDate": "2022-09",
+      "x_note": "AWS, architectures cloud, microservices, CI/CD et serverless."
+    }
+  ],
+  "projects": [
+    {
+      "name": "RedDot",
+      "description": "Construction d'une distribution Linux minimale pour étudiants, à partir de Linux From Scratch.",
+      "startDate": "2019-02",
+      "endDate": "2019-07"
+    },
+    {
+      "name": "Recherche",
+      "description": "Optimisation mathématique, modélisation, analyse sous R, segmentation d'images.",
+      "url": "https://www.researchgate.net/profile/Mohammed-Sannef"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Arabe",
+      "fluency": "langue maternelle"
+    },
+    {
+      "language": "Français",
+      "fluency": "courant"
+    },
+    {
+      "language": "Anglais",
+      "fluency": "professionnel"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Keep line endings LF in the repo on every platform.
+# Without this, a Windows checkout rewrites every file and git reports
+# the whole tree as modified when nothing has actually changed.
+* text=auto eol=lf
+*.pdf binary

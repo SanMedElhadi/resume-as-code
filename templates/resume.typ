@@ -7,23 +7,27 @@
 
 #import "lib.typ": *
 
-#let data = json("/build/resume.data.json")
+// The data file is chosen at compile time so one template can render any
+// language:  typst compile --input data=/build/fr.data.json ...
+#let data = json(sys.inputs.at("data", default: "/build/resume.data.json"))
 
-#show: conf.with(data, kind: "CV")
+#let lab = labels(data)
+
+#show: conf.with(data, kind: lab.kind-cv)
 
 #header(data)
 
 // ── Summary ──────────────────────────────────────────────────────────────────
 #let summary = field(data.basics, "summary")
 #if summary != none and summary != "" [
-  #section("Profile")
+  #section(lab.profile)
   #text(9.5pt, summary)
 ]
 
 // ── Experience ───────────────────────────────────────────────────────────────
 #let work = field(data, "work", fallback: ())
 #if work.len() > 0 [
-  #section("Experience")
+  #section(lab.experience)
   #for job in work [
     #entry(
       [
@@ -35,7 +39,7 @@
           #text(10.5pt, field(job, "name", fallback: ""))
         ]
       ],
-      date-range(field(job, "startDate"), field(job, "endDate")),
+      date-range(field(job, "startDate"), field(job, "endDate"), lab: lab),
     )
     #if field(job, "summary") != none [
       #v(1pt)
@@ -58,7 +62,7 @@
 // ── Projects ─────────────────────────────────────────────────────────────────
 #let projects = field(data, "projects", fallback: ())
 #if projects.len() > 0 [
-  #section("Selected Projects")
+  #section(lab.projects)
   #for p in projects [
     #entry(
       [
@@ -68,7 +72,7 @@
           #text(10.5pt, weight: "bold", p.name)
         ]
       ],
-      date-range(field(p, "startDate"), field(p, "endDate")),
+      date-range(field(p, "startDate"), field(p, "endDate"), lab: lab),
     )
     #if field(p, "description") != none [
       #v(1pt)
@@ -86,7 +90,7 @@
 // ── Skills ───────────────────────────────────────────────────────────────────
 #let skills = field(data, "skills", fallback: ())
 #if skills.len() > 0 [
-  #section("Skills")
+  #section(lab.skills)
   #for s in skills [
     #grid(
       columns: (95pt, 1fr),
@@ -103,7 +107,7 @@
 #let certs = field(data, "certificates", fallback: ())
 #let trailhead = field(data, "x_trailhead")
 #if certs.len() > 0 or trailhead != none [
-  #section("Certifications")
+  #section(lab.certifications)
   // Preserve the CV's grouping when certificates carry x_group; otherwise
   // render them as one ungrouped list.
   #let groups = ()
@@ -131,7 +135,7 @@
             #text(8.5pt, fill: muted, "  ID " + cred)
           ]
         ],
-        fmt-date(field(c, "date")),
+        fmt-date(field(c, "date"), months: lab.months),
       )
       #v(1.5pt)
     ]
@@ -155,7 +159,7 @@
 // ── Education ────────────────────────────────────────────────────────────────
 #let education = field(data, "education", fallback: ())
 #if education.len() > 0 [
-  #section("Education")
+  #section(lab.education)
   #for e in education [
     #entry(
       [
@@ -164,7 +168,7 @@
         #v(-3pt)
         #text(9.5pt, fill: muted, field(e, "institution", fallback: ""))
       ],
-      date-range(field(e, "startDate"), field(e, "endDate")),
+      date-range(field(e, "startDate"), field(e, "endDate"), lab: lab),
     )
     #let note = field(e, "x_note")
     #if note != none and note != "" [
@@ -178,7 +182,7 @@
 // ── Languages ────────────────────────────────────────────────────────────────
 #let langs = field(data, "languages", fallback: ())
 #if langs.len() > 0 [
-  #section("Languages")
+  #section(lab.languages)
   #text(9.5pt, langs.map(l => {
     let f = field(l, "fluency")
     if f != none and f != "" { l.language + " (" + f + ")" } else { l.language }
