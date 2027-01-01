@@ -142,29 +142,112 @@
     }
   ],
   "certificates": [
-    { "name": "Data 360 Consultant", "issuer": "Salesforce", "date": "2026-08", "x_group": "Salesforce" },
-    { "name": "OmniStudio Developer", "issuer": "Salesforce", "date": "2026-08", "x_group": "Salesforce" },
-    { "name": "OmniStudio Consultant", "issuer": "Salesforce", "date": "2026-07", "x_group": "Salesforce" },
-    { "name": "Platform Developer I", "issuer": "Salesforce", "date": "2026-01", "x_group": "Salesforce" },
-    { "name": "Agentforce Specialist", "issuer": "Salesforce", "date": "2025-12", "x_group": "Salesforce" },
-    { "name": "JavaScript Developer I", "issuer": "Salesforce", "date": "2023-01", "x_group": "Salesforce" },
-    { "name": "Administrator", "issuer": "Salesforce", "date": "2022-09", "x_group": "Salesforce" },
-    { "name": "Future AWS Agent Engineer", "issuer": "Udacity", "date": "2026-09", "x_group": "Cloud, AI & other" },
-    { "name": "AWS AI Practitioner Challenge", "issuer": "Udacity", "date": "2026-05", "x_group": "Cloud, AI & other" },
-    { "name": "AWS Scholars badges: AI Productivity App; Data Analysis with AI (PartyRock)", "issuer": "AWS", "x_group": "Cloud, AI & other" },
-    { "name": "Salesforce DevOps Fundamentals", "issuer": "DevOps Launchpad", "date": "2023-02", "x_group": "Cloud, AI & other" },
-    { "name": "Data Analyst", "issuer": "365 Data Science", "date": "2022-11", "x_group": "Cloud, AI & other" },
-    { "name": "ACCELQ Automation Engineer", "issuer": "ACCELQ", "date": "2022-05", "x_group": "Cloud, AI & other" },
-    { "name": "CCNA 1: Routing and Switching", "issuer": "Cisco", "date": "2020-02", "x_group": "Cloud, AI & other" }
+    {
+      "name": "Data 360 Consultant",
+      "issuer": "Salesforce",
+      "date": "2026-08",
+      "x_group": "Salesforce",
+      "x_academic": true
+    },
+    {
+      "name": "OmniStudio Developer",
+      "issuer": "Salesforce",
+      "date": "2026-08",
+      "x_group": "Salesforce"
+    },
+    {
+      "name": "OmniStudio Consultant",
+      "issuer": "Salesforce",
+      "date": "2026-07",
+      "x_group": "Salesforce"
+    },
+    {
+      "name": "Platform Developer I",
+      "issuer": "Salesforce",
+      "date": "2026-01",
+      "x_group": "Salesforce",
+      "x_academic": true
+    },
+    {
+      "name": "Agentforce Specialist",
+      "issuer": "Salesforce",
+      "date": "2025-12",
+      "x_group": "Salesforce",
+      "x_academic": true
+    },
+    {
+      "name": "JavaScript Developer I",
+      "issuer": "Salesforce",
+      "date": "2023-01",
+      "x_group": "Salesforce"
+    },
+    {
+      "name": "Administrator",
+      "issuer": "Salesforce",
+      "date": "2022-09",
+      "x_group": "Salesforce",
+      "x_academic": true
+    },
+    {
+      "name": "Future AWS Agent Engineer",
+      "issuer": "Udacity",
+      "date": "2026-09",
+      "x_group": "Cloud, AI & other",
+      "x_academic": true
+    },
+    {
+      "name": "AWS AI Practitioner Challenge",
+      "issuer": "Udacity",
+      "date": "2026-05",
+      "x_group": "Cloud, AI & other",
+      "x_academic": true
+    },
+    {
+      "name": "AWS Scholars badges: AI Productivity App; Data Analysis with AI (PartyRock)",
+      "issuer": "AWS",
+      "x_group": "Cloud, AI & other"
+    },
+    {
+      "name": "Salesforce DevOps Fundamentals",
+      "issuer": "DevOps Launchpad",
+      "date": "2023-02",
+      "x_group": "Cloud, AI & other"
+    },
+    {
+      "name": "Data Analyst",
+      "issuer": "365 Data Science",
+      "date": "2022-11",
+      "x_group": "Cloud, AI & other",
+      "x_academic": true
+    },
+    {
+      "name": "ACCELQ Automation Engineer",
+      "issuer": "ACCELQ",
+      "date": "2022-05",
+      "x_group": "Cloud, AI & other"
+    },
+    {
+      "name": "CCNA 1: Routing and Switching",
+      "issuer": "Cisco",
+      "date": "2020-02",
+      "x_group": "Cloud, AI & other",
+      "x_academic": true
+    }
   ],
   "education": [
     {
-      "institution": "Higher National School of Computer Science (ESI), Algiers, Algeria",
+      "institution": "École Nationale Supérieure d'Informatique (ESI), Algiers, Algeria",
       "studyType": "Master's",
       "area": "Computer Science",
       "startDate": "2015",
       "endDate": "2021",
-      "x_note": "Major in Computer Science and Computer Engineering."
+      "x_note": "Major in Computer Science and Computer Engineering.",
+      "x_thesis": "Utilisation des champs aléatoires de Markov cachés et de la métaheuristique « Elephant Herding Optimization » pour la segmentation d'images médicales — brain MRI segmentation into white matter, grey matter and cerebrospinal fluid.",
+      "x_supervisors": [
+        "Dr. EL-Hachemi Guerrout",
+        "Dr. Ramdane Mahiou"
+      ],
+      "x_laboratory": "Laboratoire des Méthodes de Conception de Systèmes (LMCS), ESI"
     },
     {
       "institution": "ALX-T & Udacity, Algiers, Algeria",
@@ -189,8 +272,14 @@
     }
   ],
   "languages": [
-    { "language": "English" },
-    { "language": "French" },
-    { "language": "Arabic" }
+    {
+      "language": "English"
+    },
+    {
+      "language": "French"
+    },
+    {
+      "language": "Arabic"
+    }
   ]
 }

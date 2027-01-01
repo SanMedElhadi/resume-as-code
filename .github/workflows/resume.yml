@@ -1,15 +1,21 @@
-name: Build résumé
+name: Build CVs
+
+# Two documents share one dataset, so each gets its own release tag:
+#   v2027.01           -> professional CV   (build/resume.pdf)
+#   academic-v2027.01  -> academic CV       (build/academic-cv.pdf)
+# A tag strict-validates only the document it publishes, so an unfinished
+# placeholder in variants/academic.json never blocks the professional release.
 
 on:
   push:
     branches: [main]
-    tags: ["v*"]
+    tags: ["v*", "academic-v*"]
   pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write # needed only by the release job
+  contents: write # needed only by the release step
 
 env:
   TYPST_VERSION: "0.15.1"
@@ -28,14 +34,17 @@ jobs:
       - name: Install validator dependencies
         run: pip install -r requirements.txt
 
-      # Placeholders are tolerated on branches and pull requests, but a tagged
-      # release must not ship a CV containing the word TODO.
-      - name: Validate resume.json
+      - name: Validate
         run: |
+          set -eu
           if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
-            python scripts/validate.py --strict
+            case "${GITHUB_REF_NAME}" in
+              academic-v*) python scripts/validate.py --variant academic --strict ;;
+              *)           python scripts/validate.py --strict ;;
+            esac
           else
             python scripts/validate.py
+            python scripts/validate.py --variant academic
           fi
 
       - name: Install Typst ${{ env.TYPST_VERSION }}
@@ -49,7 +58,7 @@ jobs:
 
       # Contact details are not in the repository. Store the filled
       # resume.private.json as a repository secret named RESUME_PRIVATE_JSON
-      # so released PDFs carry them; without it the PDF simply has no
+      # so released PDFs carry them; without it the PDFs simply have no
       # contact line.
       - name: Restore private overlay
         env:
@@ -59,31 +68,45 @@ jobs:
             printf '%s' "$RESUME_PRIVATE_JSON" > resume.private.json
             echo "private overlay restored from secret"
           else
-            echo "no RESUME_PRIVATE_JSON secret set - PDF will have no contact line"
+            echo "no RESUME_PRIVATE_JSON secret set - PDFs will have no contact line"
           fi
 
-      - name: Build PDF
+      # Both are always built, so a pull request shows whether either broke.
+      - name: Build both PDFs
         run: |
           python scripts/merge.py
           typst compile --root . templates/resume.typ build/resume.pdf
-          ls -lh build/resume.pdf
+          python scripts/merge.py --variant academic
+          typst compile --root . templates/academic.typ build/academic-cv.pdf
+          ls -lh build/*.pdf
 
-      - name: Upload PDF
+      - name: Upload PDFs
         uses: actions/upload-artifact@v4
         with:
-          name: resume-pdf
-          path: build/resume.pdf
+          name: cv-pdfs
+          path: build/*.pdf
           if-no-files-found: error
 
-      # Tag a commit (git tag v2027.01 && git push --tags) to publish a release
-      # with the PDF attached. Nothing else creates releases.
-      - name: Attach PDF to release
+      - name: Attach to release
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp build/resume.pdf "Mohammed-Elhadi-SANNEF-CV-${GITHUB_REF_NAME}.pdf"
+          set -eu
+          case "${GITHUB_REF_NAME}" in
+            academic-v*)
+              src=build/academic-cv.pdf
+              out="Mohammed-Elhadi-SANNEF-Academic-CV-${GITHUB_REF_NAME}.pdf"
+              title="Academic CV ${GITHUB_REF_NAME}"
+              ;;
+            *)
+              src=build/resume.pdf
+              out="Mohammed-Elhadi-SANNEF-CV-${GITHUB_REF_NAME}.pdf"
+              title="CV ${GITHUB_REF_NAME}"
+              ;;
+          esac
+          cp "$src" "$out"
           gh release create "${GITHUB_REF_NAME}" \
-            --title "CV ${GITHUB_REF_NAME}" \
+            --title "$title" \
             --notes "Generated from resume.json by ${GITHUB_SHA::7}." \
-            "Mohammed-Elhadi-SANNEF-CV-${GITHUB_REF_NAME}.pdf"
+            "$out"

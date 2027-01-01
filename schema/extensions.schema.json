@@ -22,6 +22,10 @@
           "x_group": {
             "type": "string",
             "description": "Heading this certificate is listed under, e.g. 'Salesforce'."
+          },
+          "x_academic": {
+            "type": "boolean",
+            "description": "List this certificate on the academic CV; the rest are summarised as a count."
           }
         }
       }
@@ -54,6 +58,34 @@
         "x_availability": {
           "type": "string",
           "description": "e.g. 'Remote · UTC+1'. JSON Resume has no field for working arrangement."
+        },
+        "x_research_interests": {
+          "type": "string"
+        },
+        "x_publication_metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "publications": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "citations": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "reads": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "asOf": {
+              "type": "string",
+              "pattern": "^(\\d{4}(-\\d{2})?|TODO(-MM)?)$"
+            },
+            "url": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -99,6 +131,100 @@
         "properties": {
           "x_note": {
             "type": "string"
+          },
+          "x_thesis": {
+            "type": "string"
+          },
+          "x_supervisors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "x_laboratory": {
+            "type": "string"
+          },
+          "x_grade": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "publications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x_authors": {
+            "type": "string"
+          },
+          "x_citation": {
+            "type": "string",
+            "description": "volume(issue), pages or article number"
+          },
+          "x_doi": {
+            "type": "string",
+            "pattern": "^10\\.\\d{4,9}/\\S+$"
+          },
+          "x_translation": {
+            "type": "string",
+            "description": "English gloss of a non-English title"
+          },
+          "x_group": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "x_email": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "x_research": {
+      "type": "array",
+      "description": "Research posts. JSON Resume's `work` is used for employment; academic CVs list research separately.",
+      "items": {
+        "type": "object",
+        "required": [
+          "position",
+          "organization"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "position": {
+            "type": "string",
+            "minLength": 1
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string",
+            "pattern": "^(\\d{4}(-\\d{2})?|TODO(-MM)?)$"
+          },
+          "endDate": {
+            "type": "string",
+            "pattern": "^(\\d{4}(-\\d{2})?|TODO(-MM)?)$"
+          },
+          "x_with": {
+            "type": "string"
+          },
+          "highlights": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

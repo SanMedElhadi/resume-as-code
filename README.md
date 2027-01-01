@@ -1,20 +1,36 @@
 # resume-as-code
 
-One `resume.json` is the single source of truth for my CV. A GitHub Action validates it, renders a PDF with [Typst](https://typst.app), and attaches the PDF to a release on every tag.
+One `resume.json` is the single source of truth for **two** CVs — a professional one and an academic one. A GitHub Action validates the data, renders each with [Typst](https://typst.app), and attaches a PDF to a release on every tag.
 
-No more hunting for which of seven `.docx` files was the current one.
+No more hunting for which of seven `.docx` files was the current one, and no more updating a certification in one document and forgetting the other.
 
 ---
 
 ## How it works
 
 ```
-resume.json ─┐
-             ├─► scripts/merge.py ─► build/resume.data.json ─► templates/resume.typ ─► build/resume.pdf
-resume.private.json (gitignored, optional)
+resume.json ──┬─────────────────────────► merge ─► resume.typ   ─► resume.pdf
+              │                              ▲
+variants/academic.json ──────────────────────┤  ─► academic.typ ─► academic-cv.pdf
+              │                              │
+resume.private.json (gitignored, optional) ──┘
 ```
 
-`scripts/validate.py` checks `resume.json` against the schemas before any of this runs.
+Three layers, each deep-merged over the one before: the shared core, an optional variant, then private contact details. `scripts/validate.py` checks the result against the schemas before anything renders.
+
+## Two CVs, one dataset
+
+Name, education, employment, certifications and languages are identical in both documents, so they live once in `resume.json`. `variants/academic.json` adds what only the academic CV needs — publications, research posts, referees — and overrides what it says differently.
+
+**Arrays replace, they do not concatenate.** A variant that lists `work` is supplying the complete academic version of that section. Anything identical across both belongs in the core and is never repeated.
+
+The academic template also reads flags rather than duplicating data: certificates marked `x_academic: true` are listed individually and the remainder are counted ("Plus 6 further professional certifications"), so that figure can never drift from the real list.
+
+```bash
+make cv          # professional -> build/resume.pdf
+make academic    # academic     -> build/academic-cv.pdf
+make all         # both
+```
 
 Typst's `json()` function reads the merged data at compile time, so there is no code generating the document — the template *is* the layout and the JSON *is* the content. Editing the data is editing the CV.
 
@@ -32,7 +48,7 @@ For CI, paste that same file into a repository secret named `RESUME_PRIVATE_JSON
 
 [JSON Resume](https://jsonresume.org) — an open standard with a published schema, so the same file works with other tooling and themes.
 
-Six things the standard does not model are added in an `x_` namespace:
+What the standard does not model is added in an `x_` namespace:
 
 | Extension | Where | Why |
 |---|---|---|
@@ -42,6 +58,12 @@ Six things the standard does not model are added in an `x_` namespace:
 | `x_note` | inside `education[]` | A line of detail under a degree |
 | `x_availability` | inside `basics` | Working arrangement, e.g. "Remote · UTC+1" |
 | `x_trailhead` | root | Salesforce Trailhead rank and badge counts |
+| `x_research` | root | Research posts — `work` is used for employment, and academic CVs list research separately |
+| `x_authors`, `x_citation`, `x_doi`, `x_translation` | inside `publications[]` | Proper citation rendering; `publications` itself is standard |
+| `x_academic` | inside `certificates[]` | List this one on the academic CV; the rest are counted |
+| `x_thesis`, `x_supervisors`, `x_laboratory`, `x_grade` | inside `education[]` | Thesis detail an academic CV needs |
+| `x_research_interests`, `x_publication_metrics` | inside `basics` | Opening paragraph and the citation counts line |
+| `x_email` | inside `references[]` | `references` is standard but carries only name and text |
 
 Certifications themselves use the standard `certificates` array rather than a custom one.
 
@@ -52,10 +74,12 @@ Certifications themselves use the standard `certificates` array rather than a cu
 ```bash
 pip install -r requirements.txt
 
-make validate   # check resume.json against both schemas
-make pdf        # merge + render build/resume.pdf
-make watch      # rebuild on every save while editing
-make strict     # validate and fail if any TODO placeholder remains
+make all                # build both PDFs
+make cv / make academic # build one
+make validate           # check the core against both schemas
+make validate-academic  # check the merged academic document
+make watch              # rebuild the professional CV on every save
+make watch-academic     # same for the academic one
 ```
 
 Typst is a single binary with no TeX installation behind it — [install it](https://github.com/typst/typst/releases) or let the Action do it.
@@ -64,34 +88,38 @@ Typst is a single binary with no TeX installation behind it — [install it](htt
 
 `TODO` placeholders are reported but allowed on branches and pull requests, so unfinished edits can be committed safely. A **tagged** build runs `--strict` and fails if any placeholder survives — a release can never ship a CV with the word TODO in it.
 
-```bash
-git tag v2027.01 && git push --tags
-```
+Each document has its own tag prefix, and a tag strict-validates only the document it publishes. An unfilled placeholder in the academic variant therefore never blocks the professional release:
 
-That builds the PDF and publishes it as a release asset.
+```bash
+git tag v2027.01 && git push --tags            # professional CV
+git tag academic-v2027.01 && git push --tags   # academic CV
+```
 
 ## Layout
 
 ```
-resume.json                      the CV — the only file with content in it
+resume.json                      shared core — identity, education, work, certs
+variants/academic.json           publications, research posts, referees
 resume.private.json              contact details (gitignored; not in the repo)
 resume.private.example.json      template for the above
 schema/
   jsonresume.schema.json         upstream standard, vendored so builds never
                                  depend on the network
   extensions.schema.json         the x_ namespace
-templates/resume.typ             layout, typography, and the one accent colour
-scripts/merge.py                 public + private -> build/resume.data.json
+templates/lib.typ                theme, helpers and page setup — shared
+templates/resume.typ             professional layout
+templates/academic.typ           academic layout
+scripts/merge.py                 core + variant + private -> build/*.data.json
 scripts/validate.py              both schema checks + placeholder reporting
-.github/workflows/resume.yml     validate → build → attach to release
+.github/workflows/resume.yml     validate → build both → attach to release
 ```
 
 ## Styling
 
-Everything visual lives in `templates/resume.typ`. The accent colour is one line near the top:
+Everything visual lives in `templates/lib.typ`, shared by both documents. The accent colour is one line near the top:
 
 ```typst
 #let accent = rgb("#00A1E0")
 ```
 
-Section order follows the `#if` blocks at the bottom of the file; any section whose data is absent is skipped, so an empty `certificates` array simply produces no Certifications heading.
+Section order follows the `#if` blocks in each template; any section whose data is absent is skipped, so an empty `certificates` array simply produces no Certifications heading.

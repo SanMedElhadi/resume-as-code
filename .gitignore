@@ -4,3 +4,5 @@ resume.private.json
 !templates/**/*.pdf
 typst-*/
 typst.tar.xz
+__pycache__/
+*.py[cod]

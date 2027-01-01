@@ -1,131 +1,17 @@
-// resume.typ — renders resume.json to PDF.
-// Data is read directly by Typst; there is no build step in between.
+// resume.typ — the professional CV.
 //
-//   python scripts/merge.py
-//   typst compile --root . templates/resume.typ build/resume.pdf
+//   make pdf        (merge + compile)
 //
-// The data file is produced by scripts/merge.py: resume.json plus the optional
-// private overlay. Run `make pdf`, which does both steps.
+// Data comes from build/resume.data.json, assembled by scripts/merge.py.
+// Theme and helpers live in lib.typ and are shared with academic.typ.
+
+#import "lib.typ": *
 
 #let data = json("/build/resume.data.json")
 
-// ── Theme ────────────────────────────────────────────────────────────────────
-#let accent = rgb("#00A1E0") // Salesforce blue; change here only
-#let muted = rgb("#5a6470")
-#let rule-color = rgb("#d9dde3")
+#show: conf.with(data, kind: "CV")
 
-#set document(
-  title: data.basics.name + " — CV",
-  author: data.basics.name,
-)
-
-#set page(
-  paper: "a4",
-  margin: (x: 16mm, y: 14mm),
-  footer: context {
-    set text(8pt, fill: muted)
-    grid(
-      columns: (1fr, auto),
-      align: (left, right),
-      data.basics.name,
-      [#counter(page).display("1") / #counter(page).final().first()],
-    )
-  },
-)
-
-#set text(font: ("Libertinus Serif", "DejaVu Serif"), size: 10pt, lang: "en")
-#set par(justify: false, leading: 0.58em)
-#show link: set text(fill: accent)
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
-// `sticky: true` keeps a heading with the content that follows it, so a
-// section title never ends up orphaned at the foot of a page.
-#let section(title) = {
-  v(5pt)
-  block(sticky: true)[
-    #text(11pt, weight: "bold", tracking: 0.6pt, upper(title))
-    #v(-5pt)
-    #line(length: 100%, stroke: 0.6pt + rule-color)
-  ]
-  v(1pt)
-}
-
-// "2026-09" -> "Sep 2026"; passes TODO placeholders through untouched.
-#let fmt-date(d) = {
-  if d == none { return "" }
-  if d.starts-with("TODO") { return d }
-  let months = ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
-                "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
-  let parts = d.split("-")
-  if parts.len() >= 2 {
-    let m = int(parts.at(1))
-    if m >= 1 and m <= 12 { return months.at(m - 1) + " " + parts.at(0) }
-  }
-  parts.at(0)
-}
-
-// No startDate means the entry is undated: show nothing rather than an
-// open-ended range. A startDate with no endDate means ongoing.
-#let date-range(start, end) = {
-  if start == none or start == "" {
-    if end == none { return "" }
-    return fmt-date(end)
-  }
-  fmt-date(start) + " – " + (if end == none { "Present" } else { fmt-date(end) })
-}
-
-// Right-aligned date beside a heading.
-#let entry(left-body, right-text) = {
-  grid(
-    columns: (1fr, auto),
-    align: (left + bottom, right + bottom),
-    column-gutter: 8pt,
-    left-body,
-    text(9pt, fill: muted, right-text),
-  )
-}
-
-#let bullets(items) = {
-  if items == none or items.len() == 0 { return }
-  set list(marker: text(fill: accent, "•"), indent: 2pt, body-indent: 5pt)
-  v(1pt)
-  list(..items.map(i => text(9.5pt, i)))
-}
-
-#let field(obj, key, fallback: none) = {
-  if key in obj { obj.at(key) } else { fallback }
-}
-
-// ── Header ───────────────────────────────────────────────────────────────────
-#align(center)[
-  #text(20pt, weight: "bold", data.basics.name)
-  #v(-6pt)
-  #text(10.5pt, fill: accent, field(data.basics, "label", fallback: ""))
-]
-
-#let contact = {
-  let b = data.basics
-  let bits = ()
-  let loc = field(b, "location")
-  if loc != none {
-    let place = if "city" in loc { loc.city } else if "region" in loc { loc.region } else { "" }
-    if place != "" { bits.push(place) }
-  }
-  let avail = field(b, "x_availability")
-  if avail != none and avail != "" { bits.push(avail) }
-  if field(b, "email") != none { bits.push(link("mailto:" + b.email, b.email)) }
-  if field(b, "phone") != none { bits.push(b.phone) }
-  for p in field(b, "profiles", fallback: ()) {
-    bits.push(link(p.url, p.network))
-  }
-  bits
-}
-
-#align(center)[
-  #v(2pt)
-  #text(9pt, fill: muted, contact.join(text(fill: rule-color, "  |  ")))
-]
-#v(3pt)
+#header(data)
 
 // ── Summary ──────────────────────────────────────────────────────────────────
 #let summary = field(data.basics, "summary")

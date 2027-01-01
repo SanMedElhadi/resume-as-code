@@ -1,0 +1,207 @@
+{
+  "_comment": "Academic overlay. Deep-merged over resume.json by scripts/merge.py --variant academic. Arrays replace wholesale, so any array here is the complete academic version of that section. Fields identical in both CVs (name, education, certificates, work history) stay in resume.json and are not repeated here.",
+  "basics": {
+    "label": "Computer Science Engineer (Master's, ESI Algiers) · Optimization, Metaheuristics, Medical Image Segmentation, Applied AI",
+    "summary": "",
+    "location": {
+      "city": "Algiers",
+      "region": "Algeria",
+      "countryCode": "DZ"
+    },
+    "x_availability": "",
+    "x_research_interests": "Metaheuristic and nature-inspired optimization (Elephant Herding Optimization), parameter tuning and design of experiments (Taguchi method), probabilistic image models (Hidden Markov Random Fields), medical image segmentation (brain MRI), mathematical modeling, and applied AI and data analysis with Python and R.",
+    "x_publication_metrics": {
+      "publications": 4,
+      "citations": 29,
+      "reads": 2725,
+      "asOf": "2026-12",
+      "url": "https://www.researchgate.net/profile/Mohammed_Sannef"
+    },
+    "profiles": [
+      {
+        "network": "ResearchGate",
+        "username": "Mohammed_Sannef",
+        "url": "https://www.researchgate.net/profile/Mohammed_Sannef"
+      },
+      {
+        "network": "ORCID 0000-0002-5124-4780",
+        "username": "0000-0002-5124-4780",
+        "url": "https://orcid.org/0000-0002-5124-4780"
+      },
+      {
+        "network": "LinkedIn",
+        "username": "medelhadisannef369",
+        "url": "https://www.linkedin.com/in/medelhadisannef369"
+      },
+      {
+        "network": "GitHub",
+        "username": "SanMedElhadi",
+        "url": "https://github.com/SanMedElhadi"
+      }
+    ]
+  },
+  "x_research": [
+    {
+      "position": "Research Intern (Master's thesis project)",
+      "organization": "LMCS Laboratory, École Nationale Supérieure d'Informatique",
+      "location": "Algiers",
+      "startDate": "2020-12",
+      "endDate": "2021-10",
+      "highlights": [
+        "Combined the Hidden Markov Random Field (HMRF) model with the Elephant Herding Optimization (EHO) metaheuristic to segment brain MRI images.",
+        "Implemented and compared EHO variants and wrote a state-of-the-art review of elephant herding optimization methods.",
+        "Work continued after graduation into a journal article on tuning EHO variant parameters with Taguchi design (SN Computer Science, 2023)."
+      ]
+    },
+    {
+      "position": "Research collaboration: data analysis for plant protection study",
+      "organization": "University Mohamed El Bachir El Ibrahimi of Bordj Bou Arreridj",
+      "x_with": "Dr. Dahou Moutassem and Dr. Yuva Bellik",
+      "startDate": "2020",
+      "endDate": "2021",
+      "highlights": [
+        "Co-authored a study on the toxicity and repellent activity of essential oils against the grain weevil Sitophilus granarius (Plant Protection Science, 2021).",
+        "TODO — confirm the exact contribution, drafted as: statistical analysis in R."
+      ]
+    }
+  ],
+  "publications": [
+    {
+      "name": "Taguchi design for setting EHO variants parameters: Application in brain image segmentation using HMRF",
+      "x_authors": "Mahiou, R., Guerrout, E.-H., & Sannef, M. E.",
+      "releaseDate": "2023",
+      "publisher": "SN Computer Science",
+      "x_citation": "4(6), 794",
+      "url": "https://doi.org/10.1007/s42979-023-02197-y",
+      "x_doi": "10.1007/s42979-023-02197-y",
+      "x_group": "Peer-reviewed journal articles"
+    },
+    {
+      "name": "Toxicity and repellent activities of Thymus pallescens and Cymbopogon citratus essential oils against Sitophilus granarius",
+      "x_authors": "Moutassem, D., Bellik, Y., & Sannef, M. E.",
+      "releaseDate": "2021",
+      "publisher": "Plant Protection Science",
+      "x_citation": "57(4), 297–309",
+      "url": "https://doi.org/10.17221/185/2020-PPS",
+      "x_doi": "10.17221/185/2020-PPS",
+      "x_group": "Peer-reviewed journal articles"
+    },
+    {
+      "name": "Utilisation des champs aléatoires de Markov cachés et de la métaheuristique « Elephant Herding Optimization » pour la segmentation d'images médicales",
+      "x_authors": "Sannef, M. E., Guerrout, E.-H., & Mahiou, R.",
+      "releaseDate": "2021",
+      "publisher": "Master's thesis, ESI, Algiers",
+      "x_translation": "Hidden Markov random fields and Elephant Herding Optimization for medical image segmentation",
+      "x_group": "Thesis and research reports (in French)"
+    },
+    {
+      "name": "État de l'art sur les méthodes d'optimisation de l'élevage d'éléphants",
+      "x_authors": "Sannef, M. E., Guerrout, E.-H., & Mahiou, R.",
+      "releaseDate": "2021",
+      "publisher": "Bibliographic study, ESI, Algiers",
+      "x_translation": "State of the art on elephant herding optimization methods",
+      "x_group": "Thesis and research reports (in French)"
+    }
+  ],
+  "work": [
+    {
+      "name": "Levio (Salesforce unit, formerly Soljit)",
+      "position": "Salesforce Consultant & Developer",
+      "location": "Quebec, Canada (remote from Algeria)",
+      "startDate": "2021-12",
+      "summary": "",
+      "highlights": [
+        "Delivered 25+ CRM projects for 10+ international clients, often as main or lead developer.",
+        "Led the B2B Commerce Cloud build for a major governmental publishing house: tariff, payment and delivery-cost logic, batch processes and portal UI.",
+        "Ran 2 end-to-end data migrations with Python-based cleaning, transformation and validation before import.",
+        "Designed API integrations between Salesforce and external systems, and internal automation tools in Google Apps Script.",
+        "Since 2025: building AI agents and apps on Salesforce Agentforce, Data 360 and AWS."
+      ],
+      "x_engagements": []
+    }
+  ],
+  "skills": [
+    {
+      "name": "Research & data",
+      "keywords": [
+        "Python (data cleaning, analysis)",
+        "R and RStudio",
+        "Jupyter",
+        "SQL",
+        "data visualization",
+        "metaheuristic optimization",
+        "image processing"
+      ]
+    },
+    {
+      "name": "Programming",
+      "keywords": [
+        "Python",
+        "Java",
+        "C#",
+        "JavaScript/TypeScript",
+        "Node.js",
+        "Apex"
+      ]
+    },
+    {
+      "name": "AI & cloud",
+      "keywords": [
+        "AWS (AI services, serverless)",
+        "Google Cloud",
+        "Azure",
+        "Salesforce Agentforce",
+        "Data 360"
+      ]
+    },
+    {
+      "name": "Engineering practice",
+      "keywords": [
+        "Git",
+        "CI/CD",
+        "Linux",
+        "API design and integration",
+        "Jira"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "RedDot Linux distribution",
+      "description": "Built a minimal Linux distribution for students from Linux From Scratch, with a curated set of study tools.",
+      "startDate": "2019-02",
+      "endDate": "2019-07"
+    }
+  ],
+  "languages": [
+    {
+      "language": "Arabic",
+      "fluency": "Native"
+    },
+    {
+      "language": "French",
+      "fluency": "TODO — C1, or a DELF/DALF/TCF score"
+    },
+    {
+      "language": "English",
+      "fluency": "TODO — an IELTS or TOEFL score if available"
+    }
+  ],
+  "references": [
+    {
+      "name": "Dr. EL-Hachemi Guerrout",
+      "reference": "LMCS Laboratory, École Nationale Supérieure d'Informatique, Algiers. Thesis supervisor.",
+      "x_email": "TODO"
+    },
+    {
+      "name": "Dr. Ramdane Mahiou",
+      "reference": "LMCS Laboratory, École Nationale Supérieure d'Informatique, Algiers. Thesis co-supervisor.",
+      "x_email": "TODO"
+    },
+    {
+      "name": "Dr. Dahou Moutassem",
+      "reference": "University Mohamed El Bachir El Ibrahimi, Bordj Bou Arreridj. Research co-author.",
+      "x_email": "TODO"
+    }
+  ]
+}

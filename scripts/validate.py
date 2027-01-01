@@ -18,6 +18,10 @@ With --strict, any remaining placeholder fails the run. CI uses --strict for
 tags only, so drafts can sit on main without breaking the build.
 
     python scripts/validate.py [--strict]
+    python scripts/validate.py --variant academic [--strict]
+
+A variant is validated as the merged document it actually renders, so a
+placeholder in variants/academic.json blocks only the academic release.
 """
 
 from __future__ import annotations
@@ -86,9 +90,22 @@ def main() -> int:
         action="store_true",
         help="fail when TODO placeholders remain (used for releases)",
     )
+    parser.add_argument(
+        "--variant",
+        help="validate the merged result of this variant instead of resume.json alone",
+    )
     args = parser.parse_args()
 
-    resume = load(RESUME)
+    if args.variant:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from merge import assemble
+
+        resume, layers = assemble(args.variant)
+        label = layers
+    else:
+        resume = load(RESUME)
+        label = "resume.json"
+
     problems = []
 
     # 1. upstream JSON Resume schema (draft-07), against a copy with the
@@ -106,13 +123,13 @@ def main() -> int:
         problems.append(f"  x_ ext   {where(error)}: {error.message}")
 
     if problems:
-        print("resume.json failed validation:\n" + "\n".join(problems))
+        print(f"{label} failed validation:\n" + "\n".join(problems))
         return 1
 
     todos = list(find_todos(resume))
     if todos:
-        label = "ERROR" if args.strict else "note"
-        print(f"{label}: {len(todos)} placeholder(s) still unresolved:")
+        severity = "ERROR" if args.strict else "note"
+        print(f"{severity}: {len(todos)} placeholder(s) still unresolved in {label}:")
         for path, value in todos[:20]:
             print(f"  {path} = {value!r}")
         if len(todos) > 20:
@@ -120,7 +137,7 @@ def main() -> int:
         if args.strict:
             return 1
 
-    print("resume.json is valid.")
+    print(f"{label} is valid.")
     return 0
 
 
