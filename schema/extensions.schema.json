@@ -271,6 +271,190 @@
           "maxItems": 3
         }
       }
+    },
+    "x_site": {
+      "type": "object",
+      "description": "Portfolio-site content: the things a CV schema does not model. Facts stay in resume.json.",
+      "additionalProperties": false,
+      "properties": {
+        "nav": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "href"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "hero": {
+          "type": "object",
+          "required": [
+            "headline"
+          ],
+          "properties": {
+            "headline": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lede": {
+              "type": "string"
+            },
+            "stats": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "label"
+                ],
+                "description": "Give either a literal value or countOf, naming a collection in resume.json to count.",
+                "properties": {
+                  "value": {
+                    "type": "string"
+                  },
+                  "countOf": {
+                    "type": "string",
+                    "enum": [
+                      "certificates",
+                      "skills",
+                      "caseStudies"
+                    ]
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "caseStudies": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "title",
+              "kind",
+              "context",
+              "actions"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "Client engagement",
+                  "Personal project",
+                  "Research"
+                ]
+              },
+              "role": {
+                "type": "string"
+              },
+              "period": {
+                "type": "string"
+              },
+              "context": {
+                "type": "string"
+              },
+              "outcome": {
+                "type": "string"
+              },
+              "actions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              },
+              "stack": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "url": {
+                "type": "string",
+                "description": "Where the work lives — usually the repository."
+              },
+              "urlLabel": {
+                "type": "string",
+                "description": "Link text; defaults to 'View the code'."
+              }
+            }
+          }
+        },
+        "writing": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title",
+              "url"
+            ],
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "date": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "cv": {
+          "type": "object",
+          "properties": {
+            "note": {
+              "type": "string"
+            },
+            "downloads": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "url"
+                ],
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  },
+                  "lang": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "colophon": {
+          "type": "string"
+        }
+      }
     }
   }
 }

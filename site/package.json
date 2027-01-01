@@ -1,0 +1,23 @@
+{
+  "name": "resume-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio site built with Lightning Web Components OSS and SLDS, rendered from the same resume.json as the PDFs.",
+  "scripts": {
+    "build": "rollup -c",
+    "serve": "node -e \"import('node:http').then(async({default:h})=>{const{readFile}=await import('node:fs/promises');const{extname,join}=await import('node:path');const t={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2'};h.createServer(async(q,s)=>{try{const p=join('dist',q.url==='/'?'index.html':decodeURIComponent(q.url));const b=await readFile(p);s.writeHead(200,{'content-type':t[extname(p)]||'application/octet-stream'});s.end(b)}catch{s.writeHead(404);s.end('not found')}}).listen(3000,()=>console.log('http://localhost:3000'))})\""
+  },
+  "dependencies": {
+    "@lwc/engine-dom": "9.7.2",
+    "lwc": "9.7.2"
+  },
+  "devDependencies": {
+    "@lwc/rollup-plugin": "9.7.2",
+    "@rollup/plugin-json": "6.1.0",
+    "@rollup/plugin-node-resolve": "16.1.0",
+    "@rollup/plugin-replace": "^6.1.0",
+    "@salesforce-ux/design-system": "2.264.3",
+    "rollup": "4.52.5"
+  }
+}

@@ -1,0 +1,11 @@
+<template lwc:render-mode="light">
+    <ul class="posts">
+        <template for:each={posts} for:item="post">
+            <li key={post.title}>
+                <a href={post.url} target="_blank" rel="noopener">{post.title}</a>
+                <p class="summary">{post.summary}</p>
+                <span class="when">{post.date}</span>
+            </li>
+        </template>
+    </ul>
+</template>

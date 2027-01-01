@@ -1,0 +1,132 @@
+{
+  "_comment": "Site-only content. Merged with scripts/merge.py --variant site and consumed by site/. Everything here is content a CV schema does not model: a hero statement, case-study narrative, writing, download links. Facts (employer, dates, certifications, skills) stay in resume.json and are never repeated here. Case-study wording is drawn from the engagement bullets in resume.json — review it as your own voice before publishing.",
+  "x_site": {
+    "nav": [
+      {
+        "label": "Work",
+        "href": "#work"
+      },
+      {
+        "label": "Capabilities",
+        "href": "#capabilities"
+      },
+      {
+        "label": "Writing",
+        "href": "#writing"
+      },
+      {
+        "label": "CV",
+        "href": "#cv"
+      }
+    ],
+    "hero": {
+      "headline": "I build Salesforce systems that teams actually use.",
+      "lede": "Five years turning business requests into working systems end to end — scoping with stakeholders, building the automations and integrations, rolling out, and supporting the people who use them after go-live. Lately: AI agents on Agentforce and AWS.",
+      "stats": [
+        {
+          "value": "25+",
+          "label": "projects delivered"
+        },
+        {
+          "value": "10+",
+          "label": "international clients"
+        },
+        {
+          "countOf": "certificates",
+          "label": "certifications"
+        }
+      ]
+    },
+    "caseStudies": [
+      {
+        "id": "b2b-commerce",
+        "title": "B2B Commerce for a national publishing house",
+        "kind": "Client engagement",
+        "role": "Lead developer",
+        "period": "Levio",
+        "context": "A major governmental publisher needed to sell to institutional customers online: tiered tariffs, several payment routes and delivery costs that depend on destination and volume. Nothing in the standard configuration covered it.",
+        "actions": [
+          "Led the Commerce Cloud setup and became the internal reference for the platform.",
+          "Built the flows, automations, batch processes and custom logic behind tariff management, payments and delivery-cost calculation.",
+          "Built the LWC components, Experience Cloud pages and responsive UI for the buyer-facing portal."
+        ],
+        "outcome": "One of the firm's most strategic projects, and the opening into further work in the government sector.",
+        "stack": [
+          "B2B Commerce",
+          "Apex",
+          "LWC",
+          "Experience Cloud",
+          "Flows"
+        ]
+      },
+      {
+        "id": "maintenance-portal",
+        "title": "Maintenance request portal and internal UX overhaul",
+        "kind": "Client engagement",
+        "role": "Main developer",
+        "period": "Levio",
+        "context": "Internal users were losing time to a Salesforce experience that did not match how they actually worked. Once that was fixed, the same client wanted external maintenance requests handled on the platform too.",
+        "actions": [
+          "Rebuilt the daily workflows with custom Lightning Web Components and a tailored redesign of their Salesforce experience.",
+          "Led phase two: a maintenance request portal on Experience Cloud, integrated with external systems through APIs and designed around platform limits.",
+          "Stayed on after go-live for support and continuous improvement."
+        ],
+        "outcome": "The first phase went well enough that the client extended the engagement into a second.",
+        "stack": [
+          "LWC",
+          "Experience Cloud",
+          "REST APIs",
+          "Apex"
+        ]
+      },
+      {
+        "id": "multi-agent-rag",
+        "title": "Multi-agent customer support on Amazon Bedrock",
+        "kind": "Personal project",
+        "role": "Sole developer",
+        "period": "2026",
+        "context": "A support assistant that has to answer policy questions accurately, act on real order data, and stay auditable — the problem most single-prompt chatbots get wrong.",
+        "actions": [
+          "An orchestrator routes each request to specialist agents for inventory, policy, refunds and communication.",
+          "Policy retrieval runs in parallel across three Bedrock knowledge bases rather than sequentially.",
+          "Workflow state is shared through DynamoDB with optimistic locking, and every step is traced in CloudWatch and X-Ray."
+        ],
+        "outcome": "Built as the capstone of Udacity's AWS AI Engineering programme; the architecture and debugging write-up are in the repository.",
+        "stack": [
+          "Python",
+          "Bedrock AgentCore",
+          "Strands Agents SDK",
+          "DynamoDB"
+        ],
+        "url": "https://github.com/SanMedElhadi/multi-agent-e-commerce-rag"
+      }
+    ],
+    "writing": [],
+    "cv": {
+      "note": "Every version below is generated from the same data as this page.",
+      "downloads": [
+        {
+          "label": "CV — English",
+          "lang": "en",
+          "url": "https://github.com/SanMedElhadi/resume-as-code/releases/latest"
+        },
+        {
+          "label": "CV — Français",
+          "lang": "fr",
+          "url": "https://github.com/SanMedElhadi/resume-as-code/releases"
+        },
+        {
+          "label": "Lebenslauf — Deutsch",
+          "lang": "de",
+          "url": "https://github.com/SanMedElhadi/resume-as-code/releases"
+        },
+        {
+          "label": "Academic CV",
+          "lang": "en",
+          "url": "https://github.com/SanMedElhadi/resume-as-code/releases"
+        }
+      ]
+    },
+    "colophon": "Built with Lightning Web Components and SLDS design tokens. This page and every CV above are generated from one resume.json — the source is on GitHub."
+  }
+}

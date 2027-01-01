@@ -1,0 +1,61 @@
+<template lwc:render-mode="light">
+    <cv-site-nav name={name} items={nav}></cv-site-nav>
+    <cv-hero-panel hero={hero} label={label}></cv-hero-panel>
+
+    <main>
+        <section id="work" class="band">
+            <div class="shell">
+                <h2 class="section-title">Selected work</h2>
+                <p class="section-lede">Three projects that show how I work, rather than a list of everything.</p>
+                <div class="cases">
+                    <template for:each={caseStudies} for:item="study">
+                        <cv-case-study key={study.id} study={study}></cv-case-study>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <section id="capabilities" class="band band-tint">
+            <div class="shell">
+                <h2 class="section-title">Capabilities</h2>
+                <cv-capability-grid skills={skills}></cv-capability-grid>
+            </div>
+        </section>
+
+        <section id="credentials" class="band">
+            <div class="shell">
+                <h2 class="section-title">Certifications</h2>
+                <cv-credential-strip certificates={certificates}></cv-credential-strip>
+            </div>
+        </section>
+
+        <template lwc:if={hasWriting}>
+            <section id="writing" class="band band-tint">
+                <div class="shell">
+                    <h2 class="section-title">Writing</h2>
+                    <cv-writing-list posts={writing}></cv-writing-list>
+                </div>
+            </section>
+        </template>
+
+        <section id="cv" class="band">
+            <div class="shell">
+                <h2 class="section-title">Curriculum vitae</h2>
+                <cv-cv-downloads cv={cv}></cv-cv-downloads>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="shell">
+            <p class="colophon">{colophon}</p>
+            <ul class="links">
+                <template for:each={profiles} for:item="profile">
+                    <li key={profile.network}>
+                        <a href={profile.url} target="_blank" rel="noopener">{profile.network}</a>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </footer>
+</template>

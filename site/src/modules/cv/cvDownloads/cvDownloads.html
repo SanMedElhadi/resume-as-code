@@ -1,0 +1,11 @@
+<template lwc:render-mode="light">
+    <p class="note">{cv.note}</p>
+    <div class="row">
+        <template for:each={cv.downloads} for:item="item">
+            <a key={item.label} class="card" href={item.url} target="_blank" rel="noopener">
+                <span class="label">{item.label}</span>
+                <span class="hint">PDF</span>
+            </a>
+        </template>
+    </div>
+</template>

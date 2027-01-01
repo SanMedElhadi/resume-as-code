@@ -1,6 +1,6 @@
 # resume-as-code
 
-One `resume.json` is the single source of truth for **four** CVs — professional in English, French and German, plus an academic one. A GitHub Action validates the data, renders each with [Typst](https://typst.app), and attaches a PDF to a release on every tag.
+One `resume.json` is the single source of truth for **four** CVs — professional in English, French and German, plus an academic one — and for the portfolio site. A GitHub Action validates the data, renders each with [Typst](https://typst.app), and attaches a PDF to a release on every tag.
 
 No more hunting for which of seven `.docx` files was the current one, and no more updating a certification in one document and forgetting the other.
 
@@ -32,7 +32,57 @@ make fr          # French    -> build/resume-fr.pdf
 make de          # German    -> build/resume-de.pdf
 make academic    # academic  -> build/academic-cv.pdf
 make all         # all four
+make site        # portfolio site -> site/dist/
 ```
+
+### Portfolio site
+
+`site/` is a Lightning Web Components (OSS) application. It is deliberately **not** a web rendering of the PDF: a portfolio's job is a first impression and a work sample, and someone who already has the CV gains nothing from an identical page.
+
+It is built on **SLDS design tokens** — `--slds-g-color-*`, `--slds-g-spacing-*`, `--slds-g-font-*` — rather than SLDS component classes, so it stays recognisably Salesforce without looking like a record page. Only the token declarations are shipped (about 10 KB, extracted from the package at build time) instead of the 1.3 MB component stylesheet.
+
+The facts still come from `resume.json`. What a CV schema cannot model — a hero statement, case-study narrative, writing, download links — lives in `variants/site.json` and is merged in by the same machinery as the translations. Nothing is duplicated between them, so the site cannot drift from the PDFs. A hero stat can even name a collection to count (`"countOf": "certificates"`) rather than hard-coding a number that would quietly go stale.
+
+GitHub Pages publishes on changes to `resume.json`, `variants/site.json` or `site/`.
+
+### Adding a case study
+
+A case study is written here, in `variants/site.json`, and links out to wherever the work lives. The project's own repository is not involved in the build — deliberately: a case study is editorial, written once with hindsight, and a README addresses someone who has already decided to look at the code, while a case study addresses someone deciding whether to.
+
+Append an object to `x_site.caseStudies`:
+
+| Field | Required | Notes |
+|---|---|---|
+| `id` | yes | Unique; used as the render key |
+| `title` | yes | |
+| `kind` | yes | One of `Client engagement`, `Personal project`, `Research` — keeps client work and side projects honestly distinguished |
+| `context` | yes | The problem, in a sentence or two. What made it non-trivial |
+| `actions` | yes | What *you* did. One bullet per decision worth knowing about |
+| `role` | no | e.g. `Lead developer` |
+| `period` | no | Client name or year |
+| `outcome` | no | What changed. A number here is worth more than a paragraph without one |
+| `stack` | no | Renders as chips |
+| `url` | no | Usually the repository; adds a "View the code" link |
+| `urlLabel` | no | Overrides that link text |
+
+```bash
+make site      # validates against the schema, then rebuilds
+```
+
+The schema is enforced, so a typo in `kind` or a missing `context` fails the build rather than reaching the page.
+
+```bash
+make site
+cd site && npm run serve     # http://localhost:3000
+```
+
+Two things are worth knowing if you read the components:
+
+- **They render in light DOM** (`static renderMode = "light"`). SLDS is a global stylesheet and global styles do not cross a shadow boundary, so under LWC's default shadow DOM every `slds-*` class in these templates would silently do nothing.
+- **`@lwc/rollup-plugin` is told to skip `.json`.** Rollup runs every plugin's transform hook on every module, and the LWC compiler has no transformer for JSON, so the data file has to be left to `@rollup/plugin-json`. Reordering the plugins does not help; only `exclude` does.
+- **`process.env.NODE_ENV` must be defined** by `@rollup/plugin-replace`, or the LWC engine throws in the browser before rendering anything.
+
+The old `lwc-portfolio` repo was built on `lwc-services` / `create-lwc-app`, both deprecated since 2022. This one uses LWC 9 with Rollup.
 
 ### Translations
 
@@ -81,6 +131,7 @@ What the standard does not model is added in an `x_` namespace:
 | `x_note` | inside `education[]` | A line of detail under a degree |
 | `x_availability` | inside `basics` | Working arrangement, e.g. "Remote · UTC+1" |
 | `x_lang`, `x_labels` | root | Document language and every word the template itself contributes |
+| `x_site` | root | Portfolio content the CV schema has no place for |
 | `x_trailhead` | root | Salesforce Trailhead rank and badge counts |
 | `x_research` | root | Research posts — `work` is used for employment, and academic CVs list research separately |
 | `x_authors`, `x_citation`, `x_doi`, `x_translation` | inside `publications[]` | Proper citation rendering; `publications` itself is standard |
@@ -128,6 +179,7 @@ resume.json                      shared core — identity, education, work, cert
 variants/academic.json           publications, research posts, referees
 variants/fr.json                 French translation + labels
 variants/de.json                 German translation + labels
+variants/site.json               hero, case studies, writing, downloads
 resume.private.json              contact details (gitignored; not in the repo)
 resume.private.example.json      template for the above
 schema/

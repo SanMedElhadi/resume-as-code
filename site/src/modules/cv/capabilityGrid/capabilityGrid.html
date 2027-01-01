@@ -1,0 +1,10 @@
+<template lwc:render-mode="light">
+    <div class="grid">
+        <template for:each={skills} for:item="skill">
+            <section key={skill.name} class="group">
+                <h3>{skill.name}</h3>
+                <p>{skill.line}</p>
+            </section>
+        </template>
+    </div>
+</template>

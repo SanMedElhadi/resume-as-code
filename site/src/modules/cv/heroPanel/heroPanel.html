@@ -1,0 +1,21 @@
+<template lwc:render-mode="light">
+    <header id="top" class="hero">
+        <div class="shell">
+            <p class="eyebrow">{label}</p>
+            <h1 class="headline">{hero.headline}</h1>
+            <p class="lede">{hero.lede}</p>
+            <div class="actions">
+                <a class="btn btn-primary" href="#work">See the work</a>
+                <a class="btn btn-ghost" href="#cv">Download CV</a>
+            </div>
+            <ul class="stats">
+                <template for:each={hero.stats} for:item="stat">
+                    <li key={stat.label}>
+                        <span class="value">{stat.value}</span>
+                        <span class="caption">{stat.label}</span>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </header>
+</template>

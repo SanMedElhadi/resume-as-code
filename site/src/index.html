@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mohammed Elhadi SANNEF — Salesforce Consultant &amp; Developer</title>
+    <meta
+      name="description"
+      content="Salesforce consultant and developer. CRM systems, automation and integrations, and AI agents on Agentforce and AWS."
+    />
+    <meta name="color-scheme" content="light" />
+    <link rel="stylesheet" href="assets/styles/slds-tokens.css" />
+    <style>
+      /* Everything below is built on SLDS global design tokens, so the page
+         stays recognisably Salesforce without using its component classes. */
+      :root {
+        --ink: var(--slds-g-color-neutral-base-10, #181818);
+        --ink-soft: var(--slds-g-color-neutral-base-50, #5c5c5c);
+        --line: var(--slds-g-color-border-base-1, #e5e5e5);
+        --brand: var(--slds-g-color-brand-base-50, #0176d3);
+        --brand-deep: var(--slds-g-color-brand-base-20, #032d60);
+        --brand-tint: var(--slds-g-color-brand-base-95, #eef4ff);
+        --surface: var(--slds-g-color-neutral-base-100, #fff);
+        --shell: 64rem;
+        --gutter: var(--slds-g-spacing-5, 1.5rem);
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: var(--slds-g-font-family-base, system-ui, sans-serif);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { animation: none !important; transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main"></div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

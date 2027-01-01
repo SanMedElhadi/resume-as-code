@@ -1,0 +1,12 @@
+<template lwc:render-mode="light">
+    <nav class="bar">
+        <div class="shell">
+            <a href="#top" class="wordmark">{name}</a>
+            <div class="links">
+                <template for:each={items} for:item="item">
+                    <a key={item.label} href={item.href}>{item.label}</a>
+                </template>
+            </div>
+        </div>
+    </nav>
+</template>

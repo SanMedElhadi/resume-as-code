@@ -1,0 +1,35 @@
+<template lwc:render-mode="light">
+    <article class="case">
+        <div class="meta">
+            <span class="kind">{study.kind}</span>
+            <span class="role">{study.role}</span>
+        </div>
+        <h3 class="title">
+            <template lwc:if={study.url}>
+                <a href={study.url} target="_blank" rel="noopener">{study.title}</a>
+            </template>
+            <template lwc:else>{study.title}</template>
+        </h3>
+        <p class="context">{study.context}</p>
+        <ul class="actions">
+            <template for:each={study.actions} for:item="action">
+                <li key={action}>{action}</li>
+            </template>
+        </ul>
+        <template lwc:if={study.outcome}>
+            <p class="outcome">{study.outcome}</p>
+        </template>
+        <div class="foot">
+            <ul class="stack">
+                <template for:each={study.stack} for:item="tech">
+                    <li key={tech}>{tech}</li>
+                </template>
+            </ul>
+            <template lwc:if={study.url}>
+                <a class="repo-link" href={study.url} target="_blank" rel="noopener">
+                    {linkLabel}<span class="arrow" aria-hidden="true">&rarr;</span>
+                </a>
+            </template>
+        </div>
+    </article>
+</template>

@@ -1,0 +1,22 @@
+main { display: block; }
+.band { padding: clamp(3rem, 7vw, 5rem) 0; }
+.band-tint { background: var(--slds-g-color-neutral-base-95, #f7f9fb); }
+.shell { max-width: var(--shell); margin: 0 auto; padding: 0 var(--gutter); }
+.section-title {
+    margin: 0;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    letter-spacing: -0.02em;
+}
+.section-lede { color: var(--ink-soft); margin: 0.4rem 0 0; max-width: 60ch; }
+.cases { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.band-tint .section-title + * { margin-top: 2rem; }
+.section-title + cv-capability-grid,
+.section-title + cv-credential-strip,
+.section-title + cv-writing-list,
+.section-title + cv-cv-downloads { display: block; margin-top: 1.75rem; }
+.footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; }
+.footer .shell { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
+.colophon { margin: 0; color: var(--ink-soft); font-size: 0.85rem; max-width: 58ch; }
+.footer .links { display: flex; gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.footer .links a { color: var(--ink-soft); font-size: 0.85rem; text-decoration: none; }
+.footer .links a:hover { color: var(--brand); }
